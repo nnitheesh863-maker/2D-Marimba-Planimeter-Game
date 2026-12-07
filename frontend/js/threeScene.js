@@ -47,7 +47,6 @@ async function initGlowingThreeScene() {
 
     // Optional UnrealBloomPass for radiant glowing neon/gold highlights; falls back cleanly to standard WebGLRenderer
     let composer = null;
-    let composer = null;
     try {
       const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
         import('three/addons/postprocessing/EffectComposer.js'),
