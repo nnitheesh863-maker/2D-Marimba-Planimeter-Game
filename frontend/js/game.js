@@ -60,6 +60,7 @@
   };
 
   // ---------------- POLYGON & PLANIMETER GEOMETRY ----------------
+  // Shoelace formula returns exact integer grid squares for axis-aligned boundary loops
   function computePolygonArea(pts) {
     if (!pts || pts.length < 3) return 0;
     let sum = 0;
@@ -71,6 +72,7 @@
     return Math.abs(sum) / 2;
   }
 
+  // Half-integer node coordinates ensure horizontal ray-casting never grazes grid vertices
   function pointInPoly(px, py, pts) {
     if (!pts || pts.length < 3) return false;
     let inside = false;
