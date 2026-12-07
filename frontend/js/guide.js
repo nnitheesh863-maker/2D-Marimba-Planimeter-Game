@@ -5,6 +5,7 @@
 (function (global) {
   const hasGSAP = typeof global.gsap !== 'undefined';
 
+  // Four visual lessons pairing animated SVG callout arrows with concise player callouts
   const GUIDE_STEPS = [
     {
       pill: 'STEP 1 OF 4 • ENCLOSE BRASS NODES',
@@ -133,6 +134,7 @@
   let stepIdx = 0;
   let onStartCallback = null;
 
+  // Renders the active walkthrough card, SVG diagram, and step indicator dots
   function render() {
     const s = GUIDE_STEPS[stepIdx];
     document.getElementById('guide-step-pill').textContent = s.pill;
