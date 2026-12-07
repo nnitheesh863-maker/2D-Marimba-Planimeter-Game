@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="G1700: Marimba Planimeter — trace-driven arcade puzzle game in glowing 3D percussion amphitheaters." />
   <title>G1700: Marimba Planimeter</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -159,15 +160,15 @@
       <div id="touch-controls">
         <div class="dpad">
           <div></div>
-          <button class="tbtn" id="t-up">▲</button>
+          <button class="tbtn" id="t-up" aria-label="Move up">▲</button>
           <div></div>
-          <button class="tbtn" id="t-left">◀</button>
-          <button class="tbtn" id="t-down">▼</button>
-          <button class="tbtn" id="t-right">▶</button>
+          <button class="tbtn" id="t-left" aria-label="Move left">◀</button>
+          <button class="tbtn" id="t-down" aria-label="Move down">▼</button>
+          <button class="tbtn" id="t-right" aria-label="Move right">▶</button>
         </div>
         <div style="display:flex;gap:8px;">
-          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-undo">↶ Undo</button>
-          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-pen">✒ Pen</button>
+          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-undo" aria-label="Undo last step">↶ Undo</button>
+          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-pen" aria-label="Toggle trace pen">✒ Pen</button>
         </div>
       </div>
     </div>
