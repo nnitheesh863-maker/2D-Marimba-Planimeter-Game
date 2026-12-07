@@ -1,0 +1,11 @@
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local tooling / temp
+node_modules/
+.vercel/
+*.log
