@@ -211,6 +211,10 @@
     const modal = document.getElementById('guide-modal');
     if (modal.classList.contains('hidden-layer')) return false;
     if (code === 'ArrowRight' && stepIdx < GUIDE_STEPS.length - 1) { stepIdx++; render(); }
+    else if (code === 'Enter') {
+      if (stepIdx < GUIDE_STEPS.length - 1) { stepIdx++; render(); }
+      else { close(); if (onStartCallback) onStartCallback(); }
+    }
     else if (code === 'ArrowLeft' && stepIdx > 0) { stepIdx--; render(); }
     else if (code === 'Escape') close();
     return true;
