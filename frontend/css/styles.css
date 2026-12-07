@@ -2,6 +2,7 @@
    G1700: Marimba Planimeter — Modular Frontend Stylesheet
    ========================================================================== */
 
+/* Color tokens tuned for high-contrast rosewood, brass, and glowing neon accents */
 :root {
   --bg-obsidian: #09050b;
   --bg-rosewood: #180d12;
@@ -40,6 +41,7 @@ body {
 }
 
 /* ---------------- 3D WEBGL STAGE ---------------- */
+/* Fixed full-bleed WebGL backdrop shared by both loading and landing views */
 #three-stage {
   position: fixed;
   inset: 0;
