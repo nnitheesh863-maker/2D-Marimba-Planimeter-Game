@@ -5,6 +5,11 @@
 (function (global) {
   const STORAGE_KEY = 'g1700_marimba_planimeter_progress_v1';
 
+  /**
+   * Level definitions use a 14x8 grid.
+   * - `spawn` and `hintLoop` points sit on integer grid intersections.
+   * - `nodes` sit at half-integer cell centers (e.g. 5.5, 3.5) so ray-casting is never ambiguous.
+   */
   const LEVELS = [
     {
       id: 1,
@@ -119,6 +124,7 @@
     }
   ];
 
+  // Persist unlocked level & cleared IDs locally; fall back cleanly if storage is blocked
   function loadProgress() {
     try {
       const raw = global.localStorage.getItem(STORAGE_KEY);
