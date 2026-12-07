@@ -331,6 +331,9 @@ async function initGlowingThreeScene() {
         r.scale.set(pulse, pulse, 1);
       });
 
+      const haloScale = 2.4 + Math.sin(elapsed * 2.2) * 0.25;
+      haloSprite.scale.set(haloScale, haloScale, 1);
+
       dust.rotation.y += delta * 0.05;
       if (composer) composer.render();
       else renderer.render(scene, camera);
