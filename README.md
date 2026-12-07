@@ -22,3 +22,39 @@ Only your current active level (and any levels you've already cleared) can be pl
 | **03** | Triad Tideway | 3 | `10 sq.u.` | Reversing (7.0s) | 2 Active |
 | **04** | Syncopated Basin | 3 | `14 sq.u.` | Reversing (6.0s) | 3 Active |
 | **05** | Quartet Finale | 4 | `16 sq.u.` | Reversing (5.5s) | 4 Active |
+
+## Controls
+
+- **Move / Trace**: `Arrow Keys` / `W A S D`, or **Click & Drag** across grid intersections
+- **Lift / Drop Trace Pen**: `Space` (useful for repositioning in Levels 3–5 without leaving a trail)
+- **Undo Last Step**: `Backspace`
+- **Instant Restart**: `R`
+- **Arrow-Guided Walkthrough**: `H` (or click **How to Play**)
+
+## Project Layout
+
+```text
+2D-Marimba-Planimeter-Game/
+├── index.html                  # Main entry page
+├── marimbaplanimeter.html      # Mirror entry page
+├── vercel.json                 # Zero-config static hosting rules for Vercel
+└── frontend/
+    ├── css/
+    │   └── styles.css          # Theme tokens, 5-level progression UI, responsive layout
+    └── js/
+        ├── threeScene.js       # 3D WebGL loading & landing amphitheater (Three.js + bloom)
+        ├── audio.js            # Web Audio marimba synthesizer & beat SFX
+        ├── levels.js           # 5-level grid definitions & localStorage unlock state
+        ├── guide.js            # Interactive 4-step SVG arrow walkthrough
+        └── game.js             # 2D Canvas planimeter engine, collisions & GSAP transitions
+```
+
+## Running Locally & Deploying
+
+Because `threeScene.js` uses ES modules with an import map, serve the folder over a local HTTP server rather than opening it directly as `file://`:
+
+```bash
+python -m http.server 4173
+```
+
+Then open `http://localhost:4173/`. To deploy on Vercel, connect this repository (or run `vercel --prod`)—`vercel.json` configures static output directly from the repository root with clean URLs enabled.
