@@ -365,6 +365,13 @@ body {
   transform: translateY(-2px);
 }
 
+button:focus-visible,
+.level-card:focus-visible,
+.guide-dot:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 3px;
+}
+
 /* ---------------- 5-LEVEL PROGRESSION RAIL (CURRENT SHOWN, OTHERS BLOCKED) ---------------- */
 .levels-section {
   background: rgba(16, 9, 20, 0.82);
