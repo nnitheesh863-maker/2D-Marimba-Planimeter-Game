@@ -679,6 +679,7 @@
 
     const lvl = getLevel();
 
+    // Alternate between Flood (+x) and Ebb (-x) currents and drift idle cursors one cell per cycle
     if (lvl.tideActive) {
       state.tideTimer -= dt;
       if (state.tideTimer <= 0) {
@@ -695,6 +696,7 @@
       }
     }
 
+    // Half-beat metronome: even steps = safe telegraph, odd steps = off-beat dampener activation
     state.beatTimer += dt;
     if (state.beatTimer >= state.beatInterval * 0.5) {
       state.beatTimer -= state.beatInterval * 0.5;
@@ -782,6 +784,7 @@
     }
     ctx.restore();
 
+    // Alternate between Flood (+x) and Ebb (-x) currents and drift idle cursors one cell per cycle
     if (lvl.tideActive) {
       const dir = state.tidePhase === 'FLOOD' ? 1 : -1;
       ctx.save();
@@ -929,13 +932,11 @@
 
     // Boundary Trace Path
     if (state.path.length > 0) {
-      // Returning to the start anchor with at least 4 vertices closes the polygon for calibration
-    const start = state.path[0];
+      const start = state.path[0];
       const sx = GX + start.x * CELL;
       const sy = GY + start.y * CELL;
 
-      // Stepping onto the immediate previous vertex cleanly backtracks one step instead of self-intersecting
-    if (state.path.length >= 2) {
+      if (state.path.length >= 2) {
         ctx.save();
         ctx.strokeStyle = isExactReady ? '#4ade80' : '#00f5d4';
         ctx.lineWidth = 4.5;
