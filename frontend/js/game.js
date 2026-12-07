@@ -395,6 +395,7 @@
       return;
     }
 
+    // Stepping onto the immediate previous vertex cleanly backtracks one step instead of self-intersecting
     if (state.path.length >= 2) {
       const prev = state.path[state.path.length - 2];
       if (prev.x === nx && prev.y === ny) {
@@ -404,6 +405,7 @@
       }
     }
 
+    // Returning to the start anchor with at least 4 vertices closes the polygon for calibration
     const start = state.path[0];
     if (nx === start.x && ny === start.y && state.path.length >= 4) {
       evaluateClosedLoop();
@@ -927,11 +929,13 @@
 
     // Boundary Trace Path
     if (state.path.length > 0) {
-      const start = state.path[0];
+      // Returning to the start anchor with at least 4 vertices closes the polygon for calibration
+    const start = state.path[0];
       const sx = GX + start.x * CELL;
       const sy = GY + start.y * CELL;
 
-      if (state.path.length >= 2) {
+      // Stepping onto the immediate previous vertex cleanly backtracks one step instead of self-intersecting
+    if (state.path.length >= 2) {
         ctx.save();
         ctx.strokeStyle = isExactReady ? '#4ade80' : '#00f5d4';
         ctx.lineWidth = 4.5;
