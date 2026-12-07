@@ -6,6 +6,7 @@
   let audioCtx = null;
   let muted = false;
 
+  // C major pentatonic spread across two+ octaves so grid steps feel melodic rather than dissonant
   const SCALE = [
     261.63, 293.66, 329.63, 392.00, 440.00,
     523.25, 587.33, 659.25, 783.99, 880.00,
@@ -22,6 +23,10 @@
     }
   }
 
+  /**
+   * Synthesizes a rosewood marimba bar strike using a warm sine fundamental
+   * paired with a quick-decaying 4x triangle harmonic overtone.
+   */
   function playMarimba(freq, vol = 0.22, dur = 0.48) {
     if (muted || !audioCtx) return;
     const now = audioCtx.currentTime;
