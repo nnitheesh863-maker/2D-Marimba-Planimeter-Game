@@ -5,6 +5,7 @@
 
 const hasGSAP = typeof window.gsap !== 'undefined';
 
+// Offscreen radial gradient texture used for the central planimeter's additive glow sprite
 function createGlowTexture(innerColor, midColor) {
   const c = document.createElement('canvas');
   c.width = 128;
@@ -44,7 +45,8 @@ async function initGlowingThreeScene() {
     camera.position.set(0, 5.4, 11.2);
     camera.lookAt(0, 0.5, 0);
 
-    // Optional UnrealBloomPass for radiant glowing neon/gold highlights
+    // Optional UnrealBloomPass for radiant glowing neon/gold highlights; falls back cleanly to standard WebGLRenderer
+    let composer = null;
     let composer = null;
     try {
       const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
