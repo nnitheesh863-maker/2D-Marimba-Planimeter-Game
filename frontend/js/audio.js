@@ -1,0 +1,111 @@
+/* ==========================================================================
+   G1700: Marimba Planimeter — Web Audio Marimba & Acoustic FX Synthesizer
+   ========================================================================== */
+
+(function (global) {
+  let audioCtx = null;
+  let muted = false;
+
+  const SCALE = [
+    261.63, 293.66, 329.63, 392.00, 440.00,
+    523.25, 587.33, 659.25, 783.99, 880.00,
+    1046.50, 1174.66, 1318.51
+  ];
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = global.AudioContext || global.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+  }
+
+  function playMarimba(freq, vol = 0.22, dur = 0.48) {
+    if (muted || !audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    const osc1 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, now);
+    g1.gain.setValueAtTime(0.001, now);
+    g1.gain.linearRampToValueAtTime(vol, now + 0.008);
+    g1.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+    // 4th harmonic overtone for warm wooden marimba timbre
+    const osc2 = audioCtx.createOscillator();
+    const g2 = audioCtx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(freq * 4, now);
+    g2.gain.setValueAtTime(0.001, now);
+    g2.gain.linearRampToValueAtTime(vol * 0.2, now + 0.004);
+    g2.gain.exponentialRampToValueAtTime(0.0005, now + 0.08);
+
+    osc1.connect(g1);
+    g1.connect(audioCtx.destination);
+    osc2.connect(g2);
+    g2.connect(audioCtx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + dur + 0.04);
+    osc2.stop(now + 0.1);
+  }
+
+  function playChord(freqs, staggerMs = 55) {
+    freqs.forEach((f, idx) => {
+      setTimeout(() => playMarimba(f, 0.2, 0.65), idx * staggerMs);
+    });
+  }
+
+  function playDampenerThud() {
+    if (muted || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(145, now);
+    osc.frequency.exponentialRampToValueAtTime(48, now + 0.22);
+    g.gain.setValueAtTime(0.28, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.26);
+  }
+
+  function playBeatPulse(isOffBeat) {
+    if (muted || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(isOffBeat ? 220 : 440, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(isOffBeat ? 0.065 : 0.032, now + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + 0.07);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.08);
+  }
+
+  function toggleMute() {
+    ensureAudio();
+    muted = !muted;
+    return muted;
+  }
+
+  global.MarimbaAudio = {
+    SCALE,
+    ensureAudio,
+    playMarimba,
+    playChord,
+    playDampenerThud,
+    playBeatPulse,
+    toggleMute,
+    isMuted: () => muted
+  };
+})(window);

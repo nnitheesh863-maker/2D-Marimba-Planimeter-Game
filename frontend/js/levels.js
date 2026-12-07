@@ -1,0 +1,153 @@
+/* ==========================================================================
+   G1700: Marimba Planimeter — 5-Level Progression & Amphitheater Definitions
+   ========================================================================== */
+
+(function (global) {
+  const STORAGE_KEY = 'g1700_marimba_planimeter_progress_v1';
+
+  const LEVELS = [
+    {
+      id: 1,
+      name: 'Duo Warmup',
+      subtitle: 'Stage 1 • Two-Node Intro',
+      summary: '2 Nodes • 8 sq.u. • Calm Tide • Dampeners OFF',
+      targetArea: 8,
+      spawn: { x: 4, y: 2 },
+      tideActive: false,
+      tideInterval: 8.0,
+      dampenersActive: false,
+      nodes: [
+        { x: 5.5, y: 3.5 },
+        { x: 7.5, y: 3.5 }
+      ],
+      hintLoop: [
+        { x: 4, y: 2 }, { x: 8, y: 2 }, { x: 8, y: 4 }, { x: 4, y: 4 }, { x: 4, y: 2 }
+      ],
+      dampeners: [
+        { cx: 1.5, cy: 1.5, axis: 'x', range: 0, speed: 0, dormant: true },
+        { cx: 12.5, cy: 6.5, axis: 'x', range: 0, speed: 0, dormant: true }
+      ]
+    },
+    {
+      id: 2,
+      name: 'Harmonic Wing',
+      subtitle: 'Stage 1 • Diagonal Two-Node',
+      summary: '2 Nodes • 12 sq.u. • Calm Tide • Dampeners OFF',
+      targetArea: 12,
+      spawn: { x: 4, y: 2 },
+      tideActive: false,
+      tideInterval: 8.0,
+      dampenersActive: false,
+      nodes: [
+        { x: 4.5, y: 3.5 },
+        { x: 7.5, y: 4.5 }
+      ],
+      hintLoop: [
+        { x: 4, y: 2 }, { x: 8, y: 2 }, { x: 8, y: 5 }, { x: 4, y: 5 }, { x: 4, y: 2 }
+      ],
+      dampeners: [
+        { cx: 1.5, cy: 6.5, axis: 'x', range: 0, speed: 0, dormant: true },
+        { cx: 12.5, cy: 1.5, axis: 'x', range: 0, speed: 0, dormant: true }
+      ]
+    },
+    {
+      id: 3,
+      name: 'Triad Tideway',
+      subtitle: 'Stage 2 • Ebb & Flood Debut',
+      summary: '3 Nodes • 10 sq.u. • Reversing Tide • 2 Dampeners',
+      targetArea: 10,
+      spawn: { x: 4, y: 2 },
+      tideActive: true,
+      tideInterval: 7.0,
+      dampenersActive: true,
+      nodes: [
+        { x: 4.5, y: 2.5 },
+        { x: 6.5, y: 3.5 },
+        { x: 8.5, y: 2.5 }
+      ],
+      hintLoop: null,
+      dampeners: [
+        { cx: 6.5, cy: 1.0, axis: 'x', range: 2.6, speed: 1.0, phase: 0 },
+        { cx: 6.5, cy: 5.5, axis: 'x', range: 2.4, speed: 0.9, phase: 2.1 }
+      ]
+    },
+    {
+      id: 4,
+      name: 'Syncopated Basin',
+      subtitle: 'Stage 2 • Asymmetric Multi-Node',
+      summary: '3 Nodes • 14 sq.u. • Fast Tide • 3 Dampeners',
+      targetArea: 14,
+      spawn: { x: 4, y: 2 },
+      tideActive: true,
+      tideInterval: 6.0,
+      dampenersActive: true,
+      nodes: [
+        { x: 4.5, y: 2.5 },
+        { x: 7.5, y: 2.5 },
+        { x: 6.5, y: 4.5 }
+      ],
+      hintLoop: null,
+      dampeners: [
+        { cx: 6.5, cy: 1.0, axis: 'x', range: 2.8, speed: 1.15, phase: 0.4 },
+        { cx: 10.2, cy: 4.0, axis: 'y', range: 2.2, speed: 1.15, phase: 1.3 },
+        { cx: 3.0, cy: 4.5, axis: 'y', range: 2.0, speed: 1.05, phase: 2.6 }
+      ]
+    },
+    {
+      id: 5,
+      name: 'Quartet Finale',
+      subtitle: 'Stage 2 • 4-Node Amphitheater',
+      summary: '4 Nodes • 16 sq.u. • Rapid Tide • 4 Dampeners',
+      targetArea: 16,
+      spawn: { x: 3, y: 2 },
+      tideActive: true,
+      tideInterval: 5.5,
+      dampenersActive: true,
+      nodes: [
+        { x: 4.5, y: 2.5 },
+        { x: 8.5, y: 2.5 },
+        { x: 4.5, y: 5.5 },
+        { x: 8.5, y: 5.5 }
+      ],
+      hintLoop: null,
+      dampeners: [
+        { cx: 6.5, cy: 4.0, axis: 'x', range: 0, speed: 0, phase: 0 },
+        { cx: 6.5, cy: 1.0, axis: 'x', range: 3.4, speed: 1.18, phase: 0.5 },
+        { cx: 6.5, cy: 7.0, axis: 'x', range: 3.4, speed: 1.18, phase: 2.1 },
+        { cx: 10.5, cy: 4.0, axis: 'y', range: 2.4, speed: 1.05, phase: 1.4 }
+      ]
+    }
+  ];
+
+  function loadProgress() {
+    try {
+      const raw = global.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const currentLevel = Math.max(1, Math.min(LEVELS.length, Number(parsed.currentLevel) || 1));
+        const cleared = Array.isArray(parsed.cleared) ? parsed.cleared : [];
+        return { currentLevel, cleared };
+      }
+    } catch (_) {}
+    return { currentLevel: 1, cleared: [] };
+  }
+
+  function saveProgress(progress) {
+    try {
+      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (_) {}
+  }
+
+  function resetProgress() {
+    const fresh = { currentLevel: 1, cleared: [] };
+    saveProgress(fresh);
+    return fresh;
+  }
+
+  global.MarimbaLevels = {
+    LEVELS,
+    loadProgress,
+    saveProgress,
+    resetProgress
+  };
+})(window);

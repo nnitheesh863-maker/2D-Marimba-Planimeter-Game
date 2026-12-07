@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G1700: Marimba Planimeter</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="frontend/css/styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+</head>
+<body>
+
+  <!-- Shared Glowing 3D Amphitheater Stage (Loading + Landing) -->
+  <div id="three-stage">
+    <canvas id="three-bg-canvas"></canvas>
+  </div>
+
+  <!-- 1. 3D LOADING SCREEN -->
+  <section id="loading-screen" class="screen-layer">
+    <div class="loader-card" id="loader-card">
+      <div class="loader-kicker">G1700 • Acoustic Calibration</div>
+      <div class="loader-title">MARIMBA PLANIMETER</div>
+      <div class="loader-track">
+        <div class="loader-fill" id="loader-fill"></div>
+      </div>
+      <div class="loader-meta">
+        <span id="loader-status">Igniting neon marimba resonators...</span>
+        <span id="loader-pct">0%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 3D EXPERT LANDING SCREEN (5-LEVEL PROGRESSION) -->
+  <section id="landing-screen" class="screen-layer hidden-layer">
+    <div class="landing-shell">
+      <header class="landing-top-bar">
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>G1700 • PERCUSSION AMPHITHEATER</span>
+        </div>
+        <div class="hud-group">
+          <button class="hud-btn" id="landing-mute-btn">🔊 Sound ON</button>
+          <button class="hud-btn" id="landing-guide-btn">🧭 Arrow Guide</button>
+        </div>
+      </header>
+
+      <main class="landing-main">
+        <div class="hero-card" id="hero-card">
+          <div>
+            <span class="hero-tag">Trace-Driven Arcade • 5-Level Progression</span>
+            <h1 class="hero-title">MARIMBA<br />PLANIMETER</h1>
+            <p class="hero-desc">
+              Control mallet-pitch planimeter networks within glowing percussion amphitheaters.
+              Trace boundary wheels around resonant nodes to enclose <b>exact territory areas</b> on the grid
+              as tide currents reverse between <b>Ebb</b> and <b>Flood</b> intervals — timing every adjustment
+              around <b>off-beat acoustic dampeners</b>.
+            </p>
+            <div class="spec-chips">
+              <span class="spec-chip">🎯 Exact Grid Area Math</span>
+              <span class="spec-chip">🎵 Live Mallet-Pitch Audio</span>
+              <span class="spec-chip">🌊 Ebb ↔ Flood Tides</span>
+              <span class="spec-chip">🔒 Sequential 5-Level Unlock</span>
+            </div>
+            <div class="hero-actions">
+              <button class="btn-primary" id="play-current-btn">▶ Play Level 1: Duo Warmup</button>
+              <button class="btn-secondary" id="open-guide-btn">➜ How to Play (Arrows)</button>
+            </div>
+          </div>
+
+          <aside class="hero-side-status">
+            <div class="side-stat-row">
+              <span>Current Active Level</span>
+              <b id="hero-current-badge">Level 1 / 5</b>
+            </div>
+            <div class="side-stat-row">
+              <span>Amphitheaters Cleared</span>
+              <b id="hero-cleared-badge">0 / 5</b>
+            </div>
+            <div class="side-stat-row">
+              <span>Controls</span>
+              <b>Arrows / Mouse</b>
+            </div>
+            <div class="side-stat-row">
+              <span>3D Parallax</span>
+              <b style="color:var(--neon-cyan);">Active</b>
+            </div>
+          </aside>
+        </div>
+
+        <section class="levels-section">
+          <div class="levels-header">
+            <span class="levels-header-title">5 Amphitheater Levels — Current Active Shown, Future Levels Blocked</span>
+            <button class="hud-btn" id="reset-progress-btn">↺ Reset Progress</button>
+          </div>
+          <div class="levels-grid" id="levels-grid"></div>
+        </section>
+      </main>
+
+      <footer class="landing-footer">
+        <span>Move cursor to orbit 3D Glowing Amphitheater • Press <b>H</b> for Arrow Guide</span>
+        <span>Modular Frontend • Three.js + GSAP + HTML5 Canvas</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 3. 2D GAMEPLAY SCREEN -->
+  <section id="game-screen" class="screen-layer hidden-layer">
+    <div class="game-shell">
+      <header id="hud">
+        <div class="hud-group">
+          <span class="hud-badge gold" id="hud-stage">Level 1/5 • Duo Warmup</span>
+          <span class="hud-badge" id="hud-area">Area: 0 / 8 sq.u.</span>
+          <span class="hud-badge" id="hud-nodes">Nodes: 0 / 2</span>
+          <span class="hud-badge teal" id="hud-tide">🌊 Tide: CALM</span>
+          <span class="hud-badge" id="hud-dampener">🥁 Dampeners: OFF</span>
+          <span class="hud-badge" id="hud-res">♥ 3/3</span>
+          <span class="hud-badge gold" id="hud-score">★ 0</span>
+        </div>
+        <div class="hud-group">
+          <button class="hud-btn" id="hud-guide-btn">🧭 Guide</button>
+          <button class="hud-btn" id="hud-arrows-btn">➜ Arrows: ON</button>
+          <button class="hud-btn" id="hud-mute-btn">🔊 Sound</button>
+          <button class="hud-btn accent" id="hud-restart-btn">↻ Restart (R)</button>
+          <button class="hud-btn" id="hud-menu-btn">🏠 3D Menu</button>
+        </div>
+      </header>
+
+      <div id="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+        <div id="game-overlay" class="hidden-layer">
+          <div class="overlay-box" id="overlay-box">
+            <h2 id="ov-title">Level Cleared!</h2>
+            <p id="ov-desc">Exact territory enclosed.</p>
+            <div class="overlay-stats" id="ov-stats"></div>
+            <div class="overlay-actions" id="ov-actions"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <span><b>Move/Trace:</b> Arrow Keys / WASD or Click &amp; Drag</span>
+        <span><b>Space:</b> Lift / Drop Trace Pen &nbsp;•&nbsp; <b>Backspace:</b> Undo Step &nbsp;•&nbsp; <b>R:</b> Instant Restart</span>
+      </div>
+
+      <div id="touch-controls">
+        <div class="dpad">
+          <div></div>
+          <button class="tbtn" id="t-up">▲</button>
+          <div></div>
+          <button class="tbtn" id="t-left">◀</button>
+          <button class="tbtn" id="t-down">▼</button>
+          <button class="tbtn" id="t-right">▶</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-undo">↶ Undo</button>
+          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-pen">✒ Pen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ARROW-GUIDED "HOW TO PLAY" MODAL -->
+  <div id="guide-modal" class="hidden-layer">
+    <div class="guide-card" id="guide-card">
+      <div class="guide-header">
+        <span class="guide-step-pill" id="guide-step-pill">STEP 1 OF 4 • ARROW WALKTHROUGH</span>
+        <button class="hud-btn" id="guide-close-btn">✕ Close</button>
+      </div>
+
+      <div class="guide-body">
+        <div class="guide-diagram-wrap">
+          <svg id="guide-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="guide-info">
+          <h3 id="guide-title">Step 1: Enclose Planimeter Nodes</h3>
+          <p id="guide-desc">Description</p>
+          <div class="guide-callout-list" id="guide-callouts"></div>
+        </div>
+      </div>
+
+      <div class="guide-nav">
+        <button class="btn-ghost" id="guide-prev-btn">◀ Prev</button>
+        <div class="guide-dots" id="guide-dots"></div>
+        <button class="btn-primary" id="guide-next-btn">Next ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Frontend Scripts -->
+  <script type="module" src="frontend/js/threeScene.js"></script>
+  <script defer src="frontend/js/audio.js"></script>
+  <script defer src="frontend/js/levels.js"></script>
+  <script defer src="frontend/js/guide.js"></script>
+  <script defer src="frontend/js/game.js"></script>
+</body>
+</html>
