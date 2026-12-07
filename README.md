@@ -58,3 +58,9 @@ python -m http.server 4173
 ```
 
 Then open `http://localhost:4173/`. To deploy on Vercel, connect this repository (or run `vercel --prod`)—`vercel.json` configures static output directly from the repository root with clean URLs enabled.
+
+## Tips for Higher Scores
+
+- Wait on a downbeat (`1`, `2`, `3`, `4`) before stepping through a dampener's patrol corridor—dampeners only trigger collisions on the off-beats (`&`).
+- Keep an eye on the live area badge next to your mallet; as soon as it turns emerald green, follow the return arrow straight back to your start anchor.
+- Remaining resonance hearts award bonus points at the end of every stage.
