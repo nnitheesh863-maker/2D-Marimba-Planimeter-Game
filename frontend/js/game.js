@@ -1073,17 +1073,36 @@
       ctx.restore();
     }
 
-    // Planimeter Arm & Mallet Wheel
+    // Planimeter 2-Bone Jointed Brass Arm & Mallet Wheel
     const mx = GX + state.visualPos.x * CELL;
     const my = GY + state.visualPos.y * CELL;
     const anchorNode = lvl.nodes[0];
+    const ax = GX + anchorNode.x * CELL;
+    const ay = GY + anchorNode.y * CELL;
+    const dxArm = mx - ax;
+    const dyArm = my - ay;
+    const distArm = Math.max(1, Math.hypot(dxArm, dyArm));
+    const linkLen = Math.max(distArm * 0.54, 110);
+    const hArm = Math.sqrt(Math.max(0, linkLen * linkLen - (distArm * 0.5) * (distArm * 0.5)));
+    const ex = ax + dxArm * 0.5 - (dyArm / distArm) * hArm;
+    const ey = ay + dyArm * 0.5 + (dxArm / distArm) * hArm;
+
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 209, 102, 0.52)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(255, 209, 102, 0.55)';
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(GX + anchorNode.x * CELL, GY + anchorNode.y * CELL);
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(ex, ey);
     ctx.lineTo(mx, my);
     ctx.stroke();
+
+    // Brass elbow hinge pin
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.arc(ex, ey, 4.5, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
 
     const blinkSkip = state.invulnTimer > 0 && Math.floor(state.elapsed * 16) % 2 === 0;
