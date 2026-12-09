@@ -331,7 +331,11 @@ async function initGlowingThreeScene() {
         armPivot.rotation.y += delta * 0.95;
         wheelRim.rotation.x += delta * 2.8;
         amphitheater.rotation.y = Math.sin(elapsed * 0.2) * 0.3;
-        camera.position.set(camOffset.x + 1.0, camOffset.elev + camOffset.y, camOffset.zoom);
+        camera.position.set(
+          camOffset.x + 1.0 + Math.sin(elapsed * 0.35) * 0.35,
+          camOffset.elev + camOffset.y + Math.cos(elapsed * 0.45) * 0.12,
+          camOffset.zoom
+        );
         camera.lookAt(0, 0.35, 0);
       }
 
