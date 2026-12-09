@@ -64,3 +64,4 @@ Then open `http://localhost:4173/`. To deploy on Vercel, connect this repository
 - Wait on a downbeat (`1`, `2`, `3`, `4`) before stepping through a dampener's patrol corridor—dampeners only trigger collisions on the off-beats (`&`).
 - Keep an eye on the live area badge next to your mallet; as soon as it turns emerald green, follow the return arrow straight back to your start anchor.
 - Remaining resonance hearts award bonus points at the end of every stage.
+- Visual feedback includes beveled rosewood marimba tiles, harmonic strike ripples, a 2-bone jointed brass planimeter arm, tidal wave ribbons, and a glowing 3D Three.js amphitheater intro.
