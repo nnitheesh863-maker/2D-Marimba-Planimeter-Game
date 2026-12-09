@@ -140,7 +140,9 @@
     document.getElementById('guide-step-pill').textContent = s.pill;
     document.getElementById('guide-title').textContent = s.title;
     document.getElementById('guide-desc').textContent = s.desc;
-    document.getElementById('guide-svg').innerHTML = s.svg;
+    const svgEl = document.getElementById('guide-svg');
+    svgEl.innerHTML = s.svg;
+    svgEl.style.filter = 'drop-shadow(0 0 8px rgba(0, 245, 212, 0.28))';
     document.getElementById('guide-callouts').innerHTML = s.callouts
       .map(c => `<div class="guide-callout"><span class="arr-badge">${c.arr}</span><span>${c.text}</span></div>`)
       .join('');
