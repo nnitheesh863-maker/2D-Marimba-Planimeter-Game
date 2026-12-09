@@ -36,7 +36,7 @@ async function initGlowingThreeScene() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.32;
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x09050b, 0.036);
@@ -58,9 +58,9 @@ async function initGlowingThreeScene() {
       composer.addPass(new RenderPass(scene, camera));
       const bloom = new UnrealBloomPass(
         new THREE.Vector2(window.innerWidth, window.innerHeight),
-        0.55, // strength
-        0.45, // radius
-        0.72  // threshold
+        0.65, // strength
+        0.52, // radius
+        0.66  // threshold
       );
       composer.addPass(bloom);
       composer.addPass(new OutputPass());
