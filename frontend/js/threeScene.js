@@ -361,6 +361,7 @@ async function initGlowingThreeScene() {
       tideRings.forEach((r, i) => {
         const pulse = 1 + Math.sin(elapsed * 1.7 - i * 0.85) * 0.05;
         r.scale.set(pulse, pulse, 1);
+        r.material.emissiveIntensity = 1.2 + Math.sin(elapsed * 2.1 - i * 0.9) * 0.55;
       });
 
       const haloScale = 2.4 + Math.sin(elapsed * 2.2) * 0.25;
