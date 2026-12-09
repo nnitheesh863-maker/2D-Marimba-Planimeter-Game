@@ -361,6 +361,13 @@
     const cx = Math.min(COLS - 1, Math.max(0, vx));
     const cy = Math.min(ROWS - 1, Math.max(0, vy));
     state.barGlows[cy][cx] = 1;
+    state.ripples.push({
+      x: GX + vx * CELL,
+      y: GY + vy * CELL,
+      r: 8,
+      color: BAR_COLORS[(cy + cx) % BAR_COLORS.length],
+      life: 1
+    });
   }
 
   function togglePen() {
@@ -706,6 +713,12 @@
       p.life -= dt * 1.8;
     });
     state.particles = state.particles.filter(p => p.life > 0);
+
+    state.ripples.forEach(rp => {
+      rp.r += dt * 78;
+      rp.life -= dt * 1.9;
+    });
+    state.ripples = state.ripples.filter(rp => rp.life > 0);
 
     if (!state.active || state.paused) return;
     if (state.feedbackTimer > 0) state.feedbackTimer -= dt;
@@ -1121,6 +1134,14 @@
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
+    });
+    state.ripples.forEach(rp => {
+      ctx.globalAlpha = Math.max(0, rp.life * 0.55);
+      ctx.strokeStyle = rp.color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.stroke();
     });
     ctx.globalAlpha = 1;
 
