@@ -14,10 +14,10 @@
     {
       id: 1,
       name: 'Duo Warmup',
-      subtitle: 'Stage 1 • Two-Node Intro',
-      summary: '2 Nodes • 8 sq.u. • Calm Tide • Dampeners OFF',
-      targetArea: 8,
-      spawn: { x: 4, y: 2 },
+      subtitle: 'Stage 1 • Easy Two-Node Intro',
+      summary: '2 Nodes • 6 sq.u. • Calm Tide • Dampeners OFF',
+      targetArea: 6,
+      spawn: { x: 5, y: 2 },
       tideActive: false,
       tideInterval: 8.0,
       dampenersActive: false,
@@ -26,7 +26,7 @@
         { x: 7.5, y: 3.5 }
       ],
       hintLoop: [
-        { x: 4, y: 2 }, { x: 8, y: 2 }, { x: 8, y: 4 }, { x: 4, y: 4 }, { x: 4, y: 2 }
+        { x: 5, y: 2 }, { x: 8, y: 2 }, { x: 8, y: 4 }, { x: 5, y: 4 }, { x: 5, y: 2 }
       ],
       dampeners: [
         { cx: 1.5, cy: 1.5, axis: 'x', range: 0, speed: 0, dormant: true },
