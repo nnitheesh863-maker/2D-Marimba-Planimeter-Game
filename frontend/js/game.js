@@ -646,6 +646,7 @@
   document.getElementById('reset-progress-btn').addEventListener('click', () => {
     AudioFX.ensureAudio();
     progress = resetProgress();
+    state.score = 0;
     renderLevelGrid();
     AudioFX.playMarimba(AudioFX.SCALE[0], 0.16, 0.3);
   });
