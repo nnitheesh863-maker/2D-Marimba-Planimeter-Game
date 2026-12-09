@@ -95,6 +95,21 @@ async function initGlowingThreeScene() {
     floor.position.y = -1.25;
     amphitheater.add(floor);
 
+    // Six glowing amphitheater perimeter resonator pillars
+    const pillarMat = new THREE.MeshStandardMaterial({ color: 0x24132d, roughness: 0.4, metalness: 0.45 });
+    const collarMat = new THREE.MeshStandardMaterial({ color: 0x00f5d4, emissive: 0x00f5d4, emissiveIntensity: 1.8 });
+    for (let p = 0; p < 6; p++) {
+      const ang = (p / 6) * Math.PI * 2 + 0.3;
+      const colGroup = new THREE.Group();
+      colGroup.position.set(Math.sin(ang) * 7.6, 0.1, Math.cos(ang) * 7.6);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 2.7, 14), pillarMat);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.035, 10, 28), collarMat);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.y = 1.1;
+      colGroup.add(shaft, collar);
+      amphitheater.add(colGroup);
+    }
+
     // Glowing Concentric Tidal & Harmonic Rings
     const tideRings = [];
     const ringColors = [0x00f5d4, 0xa855f7, 0xffd166, 0xff3b6b];
