@@ -943,6 +943,24 @@
       ctx.restore();
     }
 
+    // Harmonic tethers connecting enclosed planimeter nodes
+    const enclosedPts = previewPoly ? lvl.nodes.filter(n => pointInPoly(n.x, n.y, previewPoly)) : [];
+    if (enclosedPts.length >= 2) {
+      ctx.save();
+      ctx.strokeStyle = isExactReady ? 'rgba(74, 222, 128, 0.55)' : 'rgba(255, 209, 102, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      enclosedPts.forEach((n, idx) => {
+        const nx = GX + n.x * CELL;
+        const ny = GY + n.y * CELL;
+        if (idx === 0) ctx.moveTo(nx, ny);
+        else ctx.lineTo(nx, ny);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // Brass Planimeter Nodes
     lvl.nodes.forEach((n, idx) => {
       const nx = GX + n.x * CELL;
