@@ -865,6 +865,19 @@
     if (lvl.tideActive) {
       const dir = state.tidePhase === 'FLOOD' ? 1 : -1;
       ctx.save();
+      // Flowing sinusoidal tidal wave ribbons
+      ctx.strokeStyle = state.tidePhase === 'FLOOD' ? 'rgba(56, 189, 248, 0.14)' : 'rgba(0, 245, 212, 0.14)';
+      ctx.lineWidth = 3;
+      for (let w = 0; w < 3; w++) {
+        const baseY = GY + (w + 1) * (ROWS * CELL * 0.25);
+        ctx.beginPath();
+        for (let px = 0; px <= COLS * CELL; px += 16) {
+          const wy = baseY + Math.sin(px * 0.025 - state.elapsed * 3.2 * dir + w) * 7;
+          if (px === 0) ctx.moveTo(GX + px, wy);
+          else ctx.lineTo(GX + px, wy);
+        }
+        ctx.stroke();
+      }
       ctx.strokeStyle = state.tidePhase === 'FLOOD' ? 'rgba(56, 189, 248, 0.24)' : 'rgba(0, 245, 212, 0.24)';
       ctx.lineWidth = 2;
       for (let row = 0; row < ROWS; row++) {
