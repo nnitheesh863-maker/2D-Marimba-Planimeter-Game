@@ -365,6 +365,12 @@ body {
   transform: translateY(-2px);
 }
 
+.btn-primary:active,
+.btn-secondary:active,
+.btn-ghost:active {
+  transform: scale(0.97);
+}
+
 button:focus-visible,
 .level-card:focus-visible,
 .guide-dot:focus-visible {
