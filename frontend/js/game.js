@@ -281,7 +281,10 @@
     state.penDown = true;
     state.path = [{ x: lvl.spawn.x, y: lvl.spawn.y }];
     state.lockedTerritories = [];
+    state.barGlows = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
     state.particles = [];
+    state.wheelAngle = 0;
+    state.dragging = false;
     state.tidePhase = lvl.tideActive ? 'FLOOD' : 'CALM';
     state.tideTimer = lvl.tideInterval;
     state.tideDriftMeter = 0;
