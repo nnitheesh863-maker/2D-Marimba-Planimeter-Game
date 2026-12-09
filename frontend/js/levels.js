@@ -57,23 +57,25 @@
     },
     {
       id: 3,
-      name: 'Triad Tideway',
-      subtitle: 'Stage 2 • Ebb & Flood Debut',
-      summary: '3 Nodes • 10 sq.u. • Reversing Tide • 2 Dampeners',
-      targetArea: 10,
-      spawn: { x: 4, y: 2 },
-      tideActive: true,
-      tideInterval: 7.0,
-      dampenersActive: true,
+      name: 'Triad Harmony',
+      subtitle: 'Stage 1 • Easy Three-Node Practice',
+      summary: '3 Nodes • 9 sq.u. • Calm Tide • Dampeners OFF',
+      targetArea: 9,
+      spawn: { x: 5, y: 2 },
+      tideActive: false,
+      tideInterval: 8.0,
+      dampenersActive: false,
       nodes: [
-        { x: 4.5, y: 2.5 },
+        { x: 5.5, y: 2.5 },
         { x: 6.5, y: 3.5 },
-        { x: 8.5, y: 2.5 }
+        { x: 7.5, y: 2.5 }
       ],
-      hintLoop: null,
+      hintLoop: [
+        { x: 5, y: 2 }, { x: 8, y: 2 }, { x: 8, y: 5 }, { x: 5, y: 5 }, { x: 5, y: 2 }
+      ],
       dampeners: [
-        { cx: 6.5, cy: 1.0, axis: 'x', range: 2.6, speed: 1.0, phase: 0 },
-        { cx: 6.5, cy: 5.5, axis: 'x', range: 2.4, speed: 0.9, phase: 2.1 }
+        { cx: 1.5, cy: 1.5, axis: 'x', range: 0, speed: 0, dormant: true },
+        { cx: 12.5, cy: 6.5, axis: 'x', range: 0, speed: 0, dormant: true }
       ]
     },
     {
