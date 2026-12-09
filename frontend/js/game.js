@@ -557,10 +557,14 @@
   function walkTowardVertex(tx, ty) {
     let guard = 24;
     while ((state.cursor.x !== tx || state.cursor.y !== ty) && guard-- > 0) {
+      if (state.paused || !state.active) break;
+      const beforeLen = state.path.length;
       const dx = tx - state.cursor.x;
       const dy = ty - state.cursor.y;
       if (Math.abs(dx) >= Math.abs(dy) && dx !== 0) stepCursor(Math.sign(dx), 0);
       else if (dy !== 0) stepCursor(0, Math.sign(dy));
+      // Stop walking if the step just closed or reset a loop
+      if (state.paused || (beforeLen >= 4 && state.path.length <= 1)) break;
     }
   }
 
