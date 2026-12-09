@@ -61,7 +61,10 @@
 
   function playChord(freqs, staggerMs = 55) {
     freqs.forEach((f, idx) => {
-      setTimeout(() => playMarimba(f, 0.2, 0.65), idx * staggerMs);
+      setTimeout(() => {
+        playMarimba(f, 0.2, 0.65);
+        if (idx === freqs.length - 1) playMarimba(f * 2, 0.08, 0.45);
+      }, idx * staggerMs);
     });
   }
 
