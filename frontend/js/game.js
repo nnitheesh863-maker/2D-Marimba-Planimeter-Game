@@ -22,8 +22,19 @@
   const COLS = 14;
   const ROWS = 8;
   const CELL = 48;
-  const GX = (960 - COLS * CELL) / 2;
+  const LOGICAL_W = 960;
+  const LOGICAL_H = 540;
+  const GX = (LOGICAL_W - COLS * CELL) / 2;
   const GY = 88;
+  let canvasDpr = 1;
+
+  function applyCanvasDPR() {
+    canvasDpr = Math.min(global.devicePixelRatio || 1, 2);
+    canvas.width = LOGICAL_W * canvasDpr;
+    canvas.height = LOGICAL_H * canvasDpr;
+  }
+  applyCanvasDPR();
+  global.addEventListener('resize', applyCanvasDPR);
   const BAR_COLORS = ['#ff3b6b', '#ff8c42', '#ffd166', '#00f5d4', '#38bdf8', '#a855f7', '#ff5d73', '#ffd166'];
 
   let progress = loadProgress();
@@ -546,8 +557,8 @@
   // ---------------- INPUT HANDLING ----------------
   function pointerToVertex(evt) {
     const rect = canvas.getBoundingClientRect();
-    const px = ((evt.clientX - rect.left) / rect.width) * canvas.width;
-    const py = ((evt.clientY - rect.top) / rect.height) * canvas.height;
+    const px = ((evt.clientX - rect.left) / rect.width) * LOGICAL_W;
+    const py = ((evt.clientY - rect.top) / rect.height) * LOGICAL_H;
     return {
       vx: Math.max(0, Math.min(COLS, Math.round((px - GX) / CELL))),
       vy: Math.max(0, Math.min(ROWS, Math.round((py - GY) / CELL)))
@@ -774,12 +785,13 @@
 
   function draw() {
     const lvl = getLevel();
+    ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
 
     const bgGrad = ctx.createRadialGradient(480, 260, 40, 480, 270, 560);
     bgGrad.addColorStop(0, '#22122b');
     bgGrad.addColorStop(1, '#0c0611');
     ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
     // Acoustic amphitheater arches
     ctx.save();
