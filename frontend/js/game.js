@@ -956,6 +956,28 @@
       ctx.restore();
     }
 
+    // Calibrated locked territories
+    state.lockedTerritories.forEach((poly) => {
+      if (poly.length < 3) return;
+      ctx.save();
+      ctx.fillStyle = 'rgba(74, 222, 128, 0.25)';
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 4;
+      ctx.shadowColor = '#4ade80';
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      poly.forEach((pt, idx) => {
+        const px = GX + pt.x * CELL;
+        const py = GY + pt.y * CELL;
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+
     // Harmonic tethers connecting enclosed planimeter nodes
     const enclosedPts = previewPoly ? lvl.nodes.filter(n => pointInPoly(n.x, n.y, previewPoly)) : [];
     if (enclosedPts.length >= 2) {
