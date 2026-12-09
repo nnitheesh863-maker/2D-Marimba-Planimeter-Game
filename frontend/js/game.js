@@ -611,7 +611,13 @@
     if (e.code === 'KeyH') { Guide.open(0); return; }
     if (!state.active) return;
     if (e.code === 'KeyR') { AudioFX.ensureAudio(); loadLevel(state.levelIdx, false); return; }
-    if (state.paused) return;
+    if (state.paused) {
+      if (e.code === 'Enter' && !gameOverlay.classList.contains('hidden-layer')) {
+        const primaryBtn = document.querySelector('#ov-actions button');
+        if (primaryBtn) primaryBtn.click();
+      }
+      return;
+    }
 
     AudioFX.ensureAudio();
     if (['ArrowUp', 'KeyW'].includes(e.code)) { e.preventDefault(); stepCursor(0, -1); }
