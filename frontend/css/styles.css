@@ -677,11 +677,11 @@ button:focus-visible,
 
 .overlay-box {
   max-width: 540px;
-  background: rgba(22, 12, 26, 0.95);
-  border: 1.5px solid rgba(0, 245, 212, 0.42);
+  background: linear-gradient(160deg, rgba(28, 15, 34, 0.96), rgba(14, 7, 19, 0.96));
+  border: 1.5px solid rgba(0, 245, 212, 0.44);
   border-radius: 22px;
   padding: 26px 30px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 34px rgba(0, 245, 212, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 38px rgba(0, 245, 212, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   will-change: transform, opacity;
 }
 
