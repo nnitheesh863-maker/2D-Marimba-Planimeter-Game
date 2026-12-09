@@ -55,6 +55,14 @@
     lockedTerritories: [],
     barGlows: Array.from({ length: ROWS }, () => Array(COLS).fill(0)),
     particles: [],
+    ripples: [],
+    motes: Array.from({ length: 28 }, (_, i) => ({
+      x: Math.random() * LOGICAL_W,
+      y: Math.random() * LOGICAL_H,
+      r: 1 + (i % 3) * 0.8,
+      spd: 8 + (i % 5) * 4,
+      phase: i * 0.7
+    })),
     tidePhase: 'CALM',
     tideTimer: 7.0,
     tideDriftMeter: 0,
@@ -800,7 +808,7 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
-    // Acoustic amphitheater arches
+    // Acoustic amphitheater arches & ambient luminous dust motes
     ctx.save();
     ctx.strokeStyle = 'rgba(0, 245, 212, 0.08)';
     ctx.lineWidth = 2;
@@ -809,6 +817,14 @@
       ctx.arc(480, 485, 140 + r * 90, Math.PI, Math.PI * 2);
       ctx.stroke();
     }
+    state.motes.forEach((m, idx) => {
+      const my = ((m.y - state.elapsed * m.spd) % LOGICAL_H + LOGICAL_H) % LOGICAL_H;
+      const mx = m.x + Math.sin(state.elapsed * 0.9 + m.phase) * 14;
+      ctx.fillStyle = idx % 2 === 0 ? 'rgba(0, 245, 212, 0.28)' : 'rgba(255, 209, 102, 0.28)';
+      ctx.beginPath();
+      ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
     ctx.restore();
 
     // Alternate between Flood (+x) and Ebb (-x) currents and drift idle cursors one cell per cycle
