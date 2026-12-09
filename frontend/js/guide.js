@@ -13,7 +13,7 @@
       desc: 'Each grid stage holds resonant brass Planimeter Nodes inside cells. Your traced boundary loop MUST enclose every active node.',
       callouts: [
         { arr: '↘', text: 'Glowing Brass Hubs = Planimeter Nodes that must sit INSIDE your loop.' },
-        { arr: '★', text: 'Levels 1–2 use 2 nodes; Levels 3–5 expand to 3–4 nodes.' }
+        { arr: '★', text: 'Levels 1–3 are easy practice (2–3 nodes); Levels 4–5 add tides & dampeners.' }
       ],
       svg: `
         <defs>
@@ -99,8 +99,8 @@
     },
     {
       pill: 'STEP 4 OF 4 • TIDES & OFF-BEAT DAMPENERS',
-      title: 'Unlock Levels 3–5: Tides & Dampeners',
-      desc: 'Levels 1–2 are safe practice. Completing each level unlocks the next! In Levels 3–5, Ebb/Flood currents reverse and Off-Beat Dampeners pulse on every "AND" beat.',
+      title: 'Unlock Levels 4–5: Tides & Dampeners',
+      desc: 'Levels 1–3 are safe practice with guide arrows. In Levels 4–5, Ebb/Flood currents reverse and Off-Beat Dampeners pulse on every "AND" beat.',
       callouts: [
         { arr: '⇄', text: 'FLOOD ▶ & EBB ◀ reverse periodically — counter-steer or ride the drift.' },
         { arr: '🥁', text: 'Dampeners telegraph on downbeats (SAFE) and slam active on off-beats (AVOID!).' }
