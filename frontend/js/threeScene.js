@@ -245,6 +245,19 @@ async function initGlowingThreeScene() {
     gyroOuter.rotation.x = Math.PI / 3;
     planimeterRig.add(gyroOuter);
 
+    // Floating orbital mallet strikers hovering over the amphitheater ring
+    const orbitalMallets = [];
+    for (let m = 0; m < 3; m++) {
+      const mMat = new THREE.MeshStandardMaterial({
+        color: glowPalette[(m * 2) % glowPalette.length],
+        emissive: glowPalette[(m * 2) % glowPalette.length],
+        emissiveIntensity: 1.7
+      });
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 18), mMat);
+      amphitheater.add(head);
+      orbitalMallets.push({ mesh: head, offset: (m * Math.PI * 2) / 3 });
+    }
+
     // Radiant Multi-Color Particle Field
     const pCount = 280;
     const pPos = new Float32Array(pCount * 3);
@@ -324,6 +337,11 @@ async function initGlowingThreeScene() {
 
       gyroOuter.rotation.z += delta * 0.9;
       gyroOuter.rotation.y += delta * 0.5;
+
+      orbitalMallets.forEach((om, idx) => {
+        const ang = elapsed * 0.75 + om.offset;
+        om.mesh.position.set(Math.sin(ang) * 4.7, 0.95 + Math.abs(Math.sin(elapsed * 2.4 + idx)) * 0.55, Math.cos(ang) * 3.8);
+      });
 
       // Cascading neon marimba bar ripple
       bars.forEach((b, i) => {
