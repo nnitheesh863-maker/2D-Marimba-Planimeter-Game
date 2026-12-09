@@ -1177,6 +1177,17 @@
       ctx.moveTo(-15, 0); ctx.lineTo(15, 0);
       ctx.moveTo(0, -15); ctx.lineTo(0, 15);
       ctx.stroke();
+
+      // Vernier dial notches around the brass wheel rim
+      ctx.strokeStyle = '#ffd166';
+      ctx.lineWidth = 1.5;
+      for (let t = 0; t < 8; t++) {
+        const ang = (t * Math.PI) / 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * 12, Math.sin(ang) * 12);
+        ctx.lineTo(Math.cos(ang) * 17, Math.sin(ang) * 17);
+        ctx.stroke();
+      }
       ctx.restore();
 
       ctx.beginPath();
