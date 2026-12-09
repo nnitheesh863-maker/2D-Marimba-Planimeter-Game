@@ -36,10 +36,10 @@
     {
       id: 2,
       name: 'Harmonic Wing',
-      subtitle: 'Stage 1 • Diagonal Two-Node',
-      summary: '2 Nodes • 12 sq.u. • Calm Tide • Dampeners OFF',
-      targetArea: 12,
-      spawn: { x: 4, y: 2 },
+      subtitle: 'Stage 1 • Easy Diagonal Two-Node',
+      summary: '2 Nodes • 8 sq.u. • Calm Tide • Dampeners OFF',
+      targetArea: 8,
+      spawn: { x: 4, y: 3 },
       tideActive: false,
       tideInterval: 8.0,
       dampenersActive: false,
@@ -48,7 +48,7 @@
         { x: 7.5, y: 4.5 }
       ],
       hintLoop: [
-        { x: 4, y: 2 }, { x: 8, y: 2 }, { x: 8, y: 5 }, { x: 4, y: 5 }, { x: 4, y: 2 }
+        { x: 4, y: 3 }, { x: 8, y: 3 }, { x: 8, y: 5 }, { x: 4, y: 5 }, { x: 4, y: 3 }
       ],
       dampeners: [
         { cx: 1.5, cy: 6.5, axis: 'x', range: 0, speed: 0, dormant: true },
