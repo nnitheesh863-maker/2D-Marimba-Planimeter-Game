@@ -591,7 +591,9 @@
   global.addEventListener('keydown', (e) => {
     if (Guide.handleKey(e.code)) return;
     if (e.code === 'KeyH') { Guide.open(0); return; }
-    if (!state.active || state.paused) return;
+    if (!state.active) return;
+    if (e.code === 'KeyR') { AudioFX.ensureAudio(); loadLevel(state.levelIdx, false); return; }
+    if (state.paused) return;
 
     AudioFX.ensureAudio();
     if (['ArrowUp', 'KeyW'].includes(e.code)) { e.preventDefault(); stepCursor(0, -1); }
@@ -600,7 +602,6 @@
     else if (['ArrowRight', 'KeyD'].includes(e.code)) { e.preventDefault(); stepCursor(1, 0); }
     else if (e.code === 'Space') { e.preventDefault(); togglePen(); }
     else if (e.code === 'Backspace') { e.preventDefault(); undoStep(); }
-    else if (e.code === 'KeyR') { loadLevel(state.levelIdx, false); }
   });
 
   // UI Event Bindings
