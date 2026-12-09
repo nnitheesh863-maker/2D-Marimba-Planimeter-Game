@@ -1045,17 +1045,19 @@
 
       if (state.path.length >= 3) {
         ctx.save();
-        ctx.fillStyle = isExactReady ? 'rgba(19, 41, 27, 0.92)' : 'rgba(18, 10, 24, 0.9)';
+        const bx = Math.min(LOGICAL_W - 118, mx + 16);
+        const by = Math.max(GY + 4, my - 30);
+        ctx.fillStyle = isExactReady ? 'rgba(19, 41, 27, 0.94)' : 'rgba(18, 10, 24, 0.92)';
         ctx.strokeStyle = isExactReady ? '#4ade80' : '#00f5d4';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.roundRect(mx + 16, my - 28, 76, 22, 6);
+        ctx.roundRect(bx, by, 102, 22, 6);
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = isExactReady ? '#4ade80' : '#00f5d4';
         ctx.font = 'bold 11px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(`${previewArea}/${lvl.targetArea} sq.u`, mx + 54, my - 13);
+        ctx.fillText(`${previewArea}/${lvl.targetArea} • ${previewNodes}/${lvl.nodes.length}N`, bx + 51, by + 15);
         ctx.restore();
       }
     }
