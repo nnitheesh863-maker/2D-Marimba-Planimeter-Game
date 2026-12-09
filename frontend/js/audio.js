@@ -72,13 +72,17 @@
     if (muted || !audioCtx) return;
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
     const g = audioCtx.createGain();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(145, now);
     osc.frequency.exponentialRampToValueAtTime(48, now + 0.22);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(340, now);
     g.gain.setValueAtTime(0.28, now);
     g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-    osc.connect(g);
+    osc.connect(filter);
+    filter.connect(g);
     g.connect(audioCtx.destination);
     osc.start(now);
     osc.stop(now + 0.26);
