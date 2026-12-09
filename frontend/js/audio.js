@@ -93,10 +93,10 @@
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(isOffBeat ? 220 : 440, now);
+    osc.type = isOffBeat ? 'triangle' : 'sine';
+    osc.frequency.setValueAtTime(isOffBeat ? 210 : 440, now);
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(isOffBeat ? 0.065 : 0.032, now + 0.005);
+    g.gain.linearRampToValueAtTime(isOffBeat ? 0.055 : 0.028, now + 0.005);
     g.gain.exponentialRampToValueAtTime(0.0008, now + 0.07);
     osc.connect(g);
     g.connect(audioCtx.destination);
