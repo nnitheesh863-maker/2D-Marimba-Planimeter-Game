@@ -1029,6 +1029,12 @@
         if (active) {
           ctx.shadowColor = '#ff3b6b';
           ctx.shadowBlur = 18;
+          const shockR = fieldR + ((state.elapsed * 45) % 18);
+          ctx.beginPath();
+          ctx.arc(dp.px, dp.py, shockR, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 59, 107, 0.38)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
         }
         ctx.beginPath();
         ctx.arc(dp.px, dp.py, fieldR, 0, Math.PI * 2);
