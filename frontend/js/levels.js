@@ -102,12 +102,12 @@
     {
       id: 5,
       name: 'Quartet Finale',
-      subtitle: 'Stage 2 • 4-Node Amphitheater',
-      summary: '4 Nodes • 16 sq.u. • Rapid Tide • 4 Dampeners',
+      subtitle: 'Stage 2 • 4-Node Amphitheater Finale',
+      summary: '4 Nodes • 16 sq.u. • Fast Tide • 4 Dampeners',
       targetArea: 16,
       spawn: { x: 3, y: 2 },
       tideActive: true,
-      tideInterval: 5.5,
+      tideInterval: 6.0,
       dampenersActive: true,
       nodes: [
         { x: 4.5, y: 2.5 },
