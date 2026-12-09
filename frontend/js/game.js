@@ -871,24 +871,39 @@
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const x = GX + c * CELL;
-        const y = GY + r * CELL;
         const glow = state.barGlows[r][c];
+        const y = GY + r * CELL + glow * 3;
         const insidePreview = previewPoly ? pointInPoly(c + 0.5, r + 0.5, previewPoly) : false;
 
+        // Rosewood marimba bar tile with bevel highlight & brass resonator pins
         ctx.fillStyle = insidePreview
-          ? (isExactReady ? 'rgba(74, 222, 128, 0.24)' : 'rgba(0, 245, 212, 0.14)')
-          : 'rgba(34, 18, 44, 0.62)';
+          ? (isExactReady ? 'rgba(74, 222, 128, 0.28)' : 'rgba(0, 245, 212, 0.16)')
+          : 'rgba(42, 22, 52, 0.68)';
         ctx.beginPath();
-        ctx.roundRect(x + 3, y + 3, CELL - 6, CELL - 6, 6);
+        ctx.roundRect(x + 3, y + 3, CELL - 6, CELL - 6, 7);
+        ctx.fill();
+
+        // Top specular edge
+        ctx.fillStyle = 'rgba(255, 247, 237, 0.07)';
+        ctx.fillRect(x + 7, y + 5, CELL - 14, 3);
+
+        // Subtle brass pin dots
+        ctx.fillStyle = 'rgba(255, 209, 102, 0.25)';
+        ctx.beginPath();
+        ctx.arc(x + 10, y + CELL * 0.5, 1.5, 0, Math.PI * 2);
+        ctx.arc(x + CELL - 10, y + CELL * 0.5, 1.5, 0, Math.PI * 2);
         ctx.fill();
 
         if (glow > 0.04) {
+          ctx.save();
+          ctx.shadowColor = BAR_COLORS[(r + c) % BAR_COLORS.length];
+          ctx.shadowBlur = 14 * glow;
           ctx.fillStyle = BAR_COLORS[(r + c) % BAR_COLORS.length];
-          ctx.globalAlpha = glow * 0.56;
+          ctx.globalAlpha = glow * 0.58;
           ctx.beginPath();
-          ctx.roundRect(x + 3, y + 3, CELL - 6, CELL - 6, 6);
+          ctx.roundRect(x + 3, y + 3, CELL - 6, CELL - 6, 7);
           ctx.fill();
-          ctx.globalAlpha = 1;
+          ctx.restore();
         }
       }
     }
