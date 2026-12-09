@@ -808,6 +808,27 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
+    // Warm & cyan overhead amphitheater spotlight beams
+    ctx.save();
+    const beam1 = ctx.createLinearGradient(240, 0, 360, LOGICAL_H);
+    beam1.addColorStop(0, 'rgba(0, 245, 212, 0.08)');
+    beam1.addColorStop(1, 'rgba(0, 245, 212, 0)');
+    ctx.fillStyle = beam1;
+    ctx.beginPath();
+    ctx.moveTo(220, 0); ctx.lineTo(310, 0); ctx.lineTo(490, LOGICAL_H); ctx.lineTo(130, LOGICAL_H);
+    ctx.closePath();
+    ctx.fill();
+
+    const beam2 = ctx.createLinearGradient(720, 0, 600, LOGICAL_H);
+    beam2.addColorStop(0, 'rgba(255, 209, 102, 0.08)');
+    beam2.addColorStop(1, 'rgba(255, 209, 102, 0)');
+    ctx.fillStyle = beam2;
+    ctx.beginPath();
+    ctx.moveTo(650, 0); ctx.lineTo(740, 0); ctx.lineTo(830, LOGICAL_H); ctx.lineTo(470, LOGICAL_H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
     // Acoustic amphitheater arches & ambient luminous dust motes
     ctx.save();
     ctx.strokeStyle = 'rgba(0, 245, 212, 0.08)';
