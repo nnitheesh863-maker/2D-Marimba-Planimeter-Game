@@ -80,13 +80,13 @@
     },
     {
       id: 4,
-      name: 'Syncopated Basin',
-      subtitle: 'Stage 2 • Asymmetric Multi-Node',
-      summary: '3 Nodes • 14 sq.u. • Fast Tide • 3 Dampeners',
-      targetArea: 14,
+      name: 'Tidal Basin',
+      subtitle: 'Stage 2 • Ebb & Flood Debut',
+      summary: '3 Nodes • 12 sq.u. • Reversing Tide • 2 Dampeners',
+      targetArea: 12,
       spawn: { x: 4, y: 2 },
       tideActive: true,
-      tideInterval: 6.0,
+      tideInterval: 7.5,
       dampenersActive: true,
       nodes: [
         { x: 4.5, y: 2.5 },
@@ -95,9 +95,8 @@
       ],
       hintLoop: null,
       dampeners: [
-        { cx: 6.5, cy: 1.0, axis: 'x', range: 2.8, speed: 1.15, phase: 0.4 },
-        { cx: 10.2, cy: 4.0, axis: 'y', range: 2.2, speed: 1.15, phase: 1.3 },
-        { cx: 3.0, cy: 4.5, axis: 'y', range: 2.0, speed: 1.05, phase: 2.6 }
+        { cx: 6.5, cy: 1.0, axis: 'x', range: 2.6, speed: 1.0, phase: 0.4 },
+        { cx: 10.0, cy: 4.0, axis: 'y', range: 2.1, speed: 1.05, phase: 1.3 }
       ]
     },
     {
