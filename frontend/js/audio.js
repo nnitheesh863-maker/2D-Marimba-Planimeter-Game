@@ -28,7 +28,9 @@
    * paired with a quick-decaying 4x triangle harmonic overtone.
    */
   function playMarimba(freq, vol = 0.22, dur = 0.48) {
-    if (muted || !audioCtx) return;
+    if (muted || !audioCtx || !Number.isFinite(freq) || freq <= 0) return;
+    const safeVol = Math.max(0.002, Math.min(0.6, vol));
+    const safeDur = Math.max(0.05, Math.min(2.0, dur));
     const now = audioCtx.currentTime;
 
     const osc1 = audioCtx.createOscillator();
@@ -36,8 +38,8 @@
     osc1.type = 'sine';
     osc1.frequency.setValueAtTime(freq, now);
     g1.gain.setValueAtTime(0.001, now);
-    g1.gain.linearRampToValueAtTime(vol, now + 0.008);
-    g1.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    g1.gain.linearRampToValueAtTime(safeVol, now + 0.008);
+    g1.gain.exponentialRampToValueAtTime(0.0008, now + safeDur);
 
     // 4th harmonic overtone for warm wooden marimba timbre
     const osc2 = audioCtx.createOscillator();
@@ -45,7 +47,7 @@
     osc2.type = 'triangle';
     osc2.frequency.setValueAtTime(freq * 4, now);
     g2.gain.setValueAtTime(0.001, now);
-    g2.gain.linearRampToValueAtTime(vol * 0.2, now + 0.004);
+    g2.gain.linearRampToValueAtTime(safeVol * 0.2, now + 0.004);
     g2.gain.exponentialRampToValueAtTime(0.0005, now + 0.08);
 
     osc1.connect(g1);
@@ -55,7 +57,7 @@
 
     osc1.start(now);
     osc2.start(now);
-    osc1.stop(now + dur + 0.04);
+    osc1.stop(now + safeDur + 0.04);
     osc2.stop(now + 0.1);
   }
 
