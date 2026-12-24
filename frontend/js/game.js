@@ -5,7 +5,7 @@
 (function (global) {
   const hasGSAP = typeof global.gsap !== 'undefined';
   const AudioFX = global.MarimbaAudio;
-  const { LEVELS, loadProgress, saveProgress, resetProgress } = global.MarimbaLevels;
+  const { LEVELS, isLevelUnlocked, loadProgress, saveProgress, resetProgress } = global.MarimbaLevels;
   const Guide = global.MarimbaGuide;
 
   const loadingScreen = document.getElementById('loading-screen');
@@ -124,7 +124,7 @@
     LEVELS.forEach((lvl, idx) => {
       const isCurrent = lvl.id === progress.currentLevel;
       const isCleared = progress.cleared.includes(lvl.id) && !isCurrent;
-      const isBlocked = lvl.id > progress.currentLevel;
+      const isBlocked = !isLevelUnlocked(lvl.id, progress);
 
       const card = document.createElement('button');
       card.type = 'button';
@@ -398,7 +398,7 @@
       state.visualPos.x = top.x;
       state.visualPos.y = top.y;
     }
-    AudioFX.playMarimba(AudioFX.SCALE[2], 0.12, 0.2);
+    AudioFX.playUndo();
     updateHUD();
   }
 
@@ -672,7 +672,7 @@
     progress = resetProgress();
     state.score = 0;
     renderLevelGrid();
-    AudioFX.playMarimba(AudioFX.SCALE[0], 0.16, 0.3);
+    AudioFX.playReset();
   });
 
   document.getElementById('hud-restart-btn').addEventListener('click', () => {
