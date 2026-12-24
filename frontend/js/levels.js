@@ -132,7 +132,9 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         const currentLevel = Math.max(1, Math.min(LEVELS.length, Number(parsed.currentLevel) || 1));
-        const cleared = Array.isArray(parsed.cleared) ? parsed.cleared : [];
+        const cleared = Array.isArray(parsed.cleared)
+          ? [...new Set(parsed.cleared.map(Number).filter(id => Number.isInteger(id) && id >= 1 && id <= LEVELS.length))]
+          : [];
         return { currentLevel, cleared };
       }
     } catch (_) {}
