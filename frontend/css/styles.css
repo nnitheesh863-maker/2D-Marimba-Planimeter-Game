@@ -945,3 +945,20 @@ button:focus-visible,
   #touch-controls { display: flex; }
   .controls-bar { display: none; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-dot,
+  .level-card.is-current,
+  .arrow-flow,
+  .arrow-bounce {
+    animation: none !important;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .level-card,
+  .hud-btn,
+  .guide-dot {
+    transition: none !important;
+  }
+}
