@@ -38,7 +38,7 @@
         <div class="loader-fill" id="loader-fill"></div>
       </div>
       <div class="loader-meta">
-        <span id="loader-status">Igniting neon marimba resonators...</span>
+        <span id="loader-status" aria-live="polite">Igniting neon marimba resonators...</span>
         <span id="loader-pct">0%</span>
       </div>
     </div>
@@ -53,7 +53,7 @@
           <span>G1700 • PERCUSSION AMPHITHEATER</span>
         </div>
         <div class="hud-group">
-          <button class="hud-btn" id="landing-mute-btn">🔊 Sound ON</button>
+          <button class="hud-btn" id="landing-mute-btn" aria-pressed="false">🔊 Sound ON</button>
           <button class="hud-btn" id="landing-guide-btn">🧭 Arrow Guide</button>
         </div>
       </header>
@@ -132,8 +132,8 @@
         </div>
         <div class="hud-group">
           <button class="hud-btn" id="hud-guide-btn">🧭 Guide</button>
-          <button class="hud-btn" id="hud-arrows-btn">➜ Arrows: ON</button>
-          <button class="hud-btn" id="hud-mute-btn">🔊 Sound</button>
+          <button class="hud-btn" id="hud-arrows-btn" aria-pressed="true">➜ Arrows: ON</button>
+          <button class="hud-btn" id="hud-mute-btn" aria-pressed="false">🔊 Sound</button>
           <button class="hud-btn accent" id="hud-restart-btn">↻ Restart (R)</button>
           <button class="hud-btn" id="hud-menu-btn">🏠 3D Menu</button>
         </div>
@@ -175,7 +175,7 @@
   </section>
 
   <!-- 4. ARROW-GUIDED "HOW TO PLAY" MODAL -->
-  <div id="guide-modal" class="hidden-layer">
+  <div id="guide-modal" class="hidden-layer" role="dialog" aria-modal="true" aria-labelledby="guide-title" aria-hidden="true">
     <div class="guide-card" id="guide-card">
       <div class="guide-header">
         <span class="guide-step-pill" id="guide-step-pill">STEP 1 OF 4 • ARROW WALKTHROUGH</span>
