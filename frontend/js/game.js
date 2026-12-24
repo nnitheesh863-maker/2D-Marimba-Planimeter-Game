@@ -302,6 +302,7 @@
     state.lockedTerritories = [];
     state.barGlows = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
     state.particles = [];
+    state.ripples = [];
     state.wheelAngle = 0;
     state.dragging = false;
     state.tidePhase = lvl.tideActive ? 'FLOOD' : 'CALM';
@@ -345,6 +346,8 @@
 
   function returnToLanding() {
     state.active = false;
+    state.paused = false;
+    state.dragging = false;
     gameScreen.classList.add('hidden-layer');
     landingScreen.classList.remove('hidden-layer');
     renderLevelGrid();
