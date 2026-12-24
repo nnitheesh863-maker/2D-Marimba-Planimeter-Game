@@ -639,6 +639,10 @@ button:focus-visible,
 
 .hud-btn:hover { background: rgba(0, 245, 212, 0.16); }
 .hud-btn:active { transform: scale(0.95); }
+.hud-btn[aria-pressed="true"] {
+  border-color: rgba(0, 245, 212, 0.55);
+  background: rgba(0, 245, 212, 0.14);
+}
 .hud-btn.accent {
   background: linear-gradient(135deg, #ff8c42, #ff3b6b);
   color: #fff;
@@ -939,6 +943,12 @@ button:focus-visible,
 @media (max-width: 720px) {
   .levels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-body { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  #hud { padding: 7px 10px; gap: 6px; }
+  .hud-badge { padding: 4px 8px; font-size: 11px; }
+  .hud-btn { padding: 5px 9px; font-size: 11.5px; }
 }
 
 @media (pointer: coarse), (max-width: 780px) {
