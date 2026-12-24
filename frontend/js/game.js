@@ -1230,6 +1230,22 @@
         ctx.textAlign = 'center';
         ctx.fillText(`${previewArea}/${lvl.targetArea} • ${previewNodes}/${lvl.nodes.length}N`, bx + 51, by + 15);
         ctx.restore();
+      } else if (!state.penDown) {
+        ctx.save();
+        const bx = Math.min(LOGICAL_W - 92, mx + 16);
+        const by = Math.max(GY + 4, my - 30);
+        ctx.fillStyle = 'rgba(28, 15, 34, 0.92)';
+        ctx.strokeStyle = '#cbb6c8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, 76, 22, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#cbb6c8';
+        ctx.font = 'bold 10.5px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('PEN UP', bx + 38, by + 15);
+        ctx.restore();
       }
     }
 
