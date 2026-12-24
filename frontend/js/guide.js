@@ -149,7 +149,7 @@
 
     const dotsEl = document.getElementById('guide-dots');
     dotsEl.innerHTML = GUIDE_STEPS.map((_, i) =>
-      `<div class="guide-dot ${i === stepIdx ? 'active' : ''}" data-step="${i}"></div>`
+      `<button type="button" class="guide-dot ${i === stepIdx ? 'active' : ''}" data-step="${i}" aria-label="Step ${i + 1} of ${GUIDE_STEPS.length}" ${i === stepIdx ? 'aria-current="step"' : ''}></button>`
     ).join('');
 
     dotsEl.querySelectorAll('.guide-dot').forEach(dot => {
@@ -194,6 +194,10 @@
 
   function init(startFn) {
     onStartCallback = startFn;
+    const modal = document.getElementById('guide-modal');
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
     document.getElementById('guide-close-btn').addEventListener('click', close);
     document.getElementById('guide-prev-btn').addEventListener('click', () => {
       if (stepIdx > 0) { stepIdx--; render(); }
