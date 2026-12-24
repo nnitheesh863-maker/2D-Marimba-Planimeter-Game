@@ -106,6 +106,14 @@
     osc.stop(now + 0.08);
   }
 
+  function playUndo() {
+    playMarimba(SCALE[2], 0.13, 0.18);
+  }
+
+  function playReset() {
+    playChord([SCALE[3], SCALE[0]], 45);
+  }
+
   function toggleMute() {
     ensureAudio();
     muted = !muted;
@@ -119,6 +127,8 @@
     playChord,
     playDampenerThud,
     playBeatPulse,
+    playUndo,
+    playReset,
     toggleMute,
     isMuted: () => muted
   };
