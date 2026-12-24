@@ -153,8 +153,22 @@
     return fresh;
   }
 
+  function getLevelById(id) {
+    return LEVELS.find(lvl => lvl.id === Number(id)) || LEVELS[0];
+  }
+
+  function isLevelUnlocked(id, progress) {
+    const levelId = Number(id);
+    const maxUnlocked = progress && Number.isFinite(Number(progress.currentLevel))
+      ? Number(progress.currentLevel)
+      : 1;
+    return levelId >= 1 && levelId <= maxUnlocked;
+  }
+
   global.MarimbaLevels = {
     LEVELS,
+    getLevelById,
+    isLevelUnlocked,
     loadProgress,
     saveProgress,
     resetProgress
