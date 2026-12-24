@@ -635,6 +635,7 @@
     if (e.code === 'KeyH') { Guide.open(0); return; }
     if (!state.active) return;
     if (e.code === 'KeyR') { AudioFX.ensureAudio(); loadLevel(state.levelIdx, false); return; }
+    if (e.code === 'Escape') { returnToLanding(); return; }
     if (state.paused) {
       if (e.code === 'Enter' && !gameOverlay.classList.contains('hidden-layer')) {
         const primaryBtn = document.querySelector('#ov-actions button');
@@ -655,8 +656,12 @@
   // UI Event Bindings
   function syncMuteUI() {
     const m = AudioFX.isMuted();
-    document.getElementById('landing-mute-btn').textContent = m ? '🔇 Sound OFF' : '🔊 Sound ON';
-    document.getElementById('hud-mute-btn').textContent = m ? '🔇 Muted' : '🔊 Sound';
+    const landingMute = document.getElementById('landing-mute-btn');
+    const hudMute = document.getElementById('hud-mute-btn');
+    landingMute.textContent = m ? '🔇 Sound OFF' : '🔊 Sound ON';
+    landingMute.setAttribute('aria-pressed', m ? 'true' : 'false');
+    hudMute.textContent = m ? '🔇 Muted' : '🔊 Sound';
+    hudMute.setAttribute('aria-pressed', m ? 'true' : 'false');
   }
 
   document.getElementById('landing-mute-btn').addEventListener('click', () => { AudioFX.toggleMute(); syncMuteUI(); });
@@ -682,7 +687,9 @@
   document.getElementById('hud-menu-btn').addEventListener('click', returnToLanding);
   document.getElementById('hud-arrows-btn').addEventListener('click', () => {
     state.showArrows = !state.showArrows;
-    document.getElementById('hud-arrows-btn').textContent = state.showArrows ? '➜ Arrows: ON' : '➜ Arrows: OFF';
+    const arrowsBtn = document.getElementById('hud-arrows-btn');
+    arrowsBtn.textContent = state.showArrows ? '➜ Arrows: ON' : '➜ Arrows: OFF';
+    arrowsBtn.setAttribute('aria-pressed', state.showArrows ? 'true' : 'false');
   });
 
   document.getElementById('t-up').addEventListener('click', () => { AudioFX.ensureAudio(); stepCursor(0, -1); });
