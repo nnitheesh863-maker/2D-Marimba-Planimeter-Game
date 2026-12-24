@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="description" content="G1700: Marimba Planimeter — trace-driven arcade puzzle game in glowing 3D percussion amphitheaters." />
+  <meta name="description"
+    content="G1700: Marimba Planimeter — trace-driven arcade puzzle game in glowing 3D percussion amphitheaters." />
   <title>G1700: Marimba Planimeter</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
   <link rel="stylesheet" href="frontend/css/styles.css" />
 
@@ -22,6 +26,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 </head>
+
 <body>
 
   <!-- Shared Glowing 3D Amphitheater Stage (Loading + Landing) -->
@@ -154,7 +159,8 @@
 
       <div class="controls-bar">
         <span><b>Move/Trace:</b> Arrow Keys / WASD or Click &amp; Drag</span>
-        <span><b>Space:</b> Lift / Drop Trace Pen &nbsp;•&nbsp; <b>Backspace:</b> Undo Step &nbsp;•&nbsp; <b>R:</b> Instant Restart</span>
+        <span><b>Space:</b> Lift / Drop Trace Pen &nbsp;•&nbsp; <b>Backspace:</b> Undo Step &nbsp;•&nbsp; <b>R:</b>
+          Instant Restart</span>
       </div>
 
       <div id="touch-controls">
@@ -167,45 +173,49 @@
           <button class="tbtn" id="t-right" aria-label="Move right">▶</button>
         </div>
         <div style="display:flex;gap:8px;">
-          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-undo" aria-label="Undo last step">↶ Undo</button>
-          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-pen" aria-label="Toggle trace pen">✒ Pen</button>
+          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-undo" aria-label="Undo last step">↶
+            Undo</button>
+          <button class="tbtn" style="padding:0 14px;font-size:13px;" id="t-pen" aria-label="Toggle trace pen">✒
+            Pen</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 4. ARROW-GUIDED "HOW TO PLAY" MODAL -->
-  <div id="guide-modal" class="hidden-layer" role="dialog" aria-modal="true" aria-labelledby="guide-title" aria-hidden="true">
-    <div class="guide-card" id="guide-card">
-      <div class="guide-header">
-        <span class="guide-step-pill" id="guide-step-pill">STEP 1 OF 4 • ARROW WALKTHROUGH</span>
-        <button class="hud-btn" id="guide-close-btn">✕ Close</button>
-      </div>
-
-      <div class="guide-body">
-        <div class="guide-diagram-wrap">
-          <svg id="guide-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="guide-modal" class="hidden-layer" role="dialog" aria-modal="true" aria-labelledby="guide-title"
+      aria-hidden="true">
+      <div class="guide-card" id="guide-card">
+        <div class="guide-header">
+          <span class="guide-step-pill" id="guide-step-pill">STEP 1 OF 4 • ARROW WALKTHROUGH</span>
+          <button class="hud-btn" id="guide-close-btn">✕ Close</button>
         </div>
-        <div class="guide-info">
-          <h3 id="guide-title">Step 1: Enclose Planimeter Nodes</h3>
-          <p id="guide-desc">Description</p>
-          <div class="guide-callout-list" id="guide-callouts"></div>
-        </div>
-      </div>
 
-      <div class="guide-nav">
-        <button class="btn-ghost" id="guide-prev-btn">◀ Prev</button>
-        <div class="guide-dots" id="guide-dots"></div>
-        <button class="btn-primary" id="guide-next-btn">Next ▶</button>
+        <div class="guide-body">
+          <div class="guide-diagram-wrap">
+            <svg id="guide-svg" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="guide-info">
+            <h3 id="guide-title">Step 1: Enclose Planimeter Nodes</h3>
+            <p id="guide-desc">Description</p>
+            <div class="guide-callout-list" id="guide-callouts"></div>
+          </div>
+        </div>
+
+        <div class="guide-nav">
+          <button class="btn-ghost" id="guide-prev-btn">◀ Prev</button>
+          <div class="guide-dots" id="guide-dots"></div>
+          <button class="btn-primary" id="guide-next-btn">Next ▶</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Modular Frontend Scripts -->
-  <script type="module" src="frontend/js/threeScene.js"></script>
-  <script defer src="frontend/js/audio.js"></script>
-  <script defer src="frontend/js/levels.js"></script>
-  <script defer src="frontend/js/guide.js"></script>
-  <script defer src="frontend/js/game.js"></script>
+    <!-- Modular Frontend Scripts -->
+    <script type="module" src="frontend/js/threeScene.js"></script>
+    <script defer src="frontend/js/audio.js"></script>
+    <script defer src="frontend/js/levels.js"></script>
+    <script defer src="frontend/js/guide.js"></script>
+    <script defer src="frontend/js/game.js"></script>
 </body>
+
 </html>

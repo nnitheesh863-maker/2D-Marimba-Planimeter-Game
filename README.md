@@ -29,6 +29,7 @@ Levels 1–3 provide a smooth, easy practice ramp with guide arrows and calm tid
 - **Lift / Drop Trace Pen**: `Space` (useful for repositioning in Levels 4–5 without leaving a trail)
 - **Undo Last Step**: `Backspace`
 - **Instant Restart**: `R`
+- **Return to 3D Menu**: `Escape` (closes the guide modal first when open)
 - **Arrow-Guided Walkthrough**: `H` (or click **How to Play**)
 
 ## Project Layout
@@ -65,3 +66,4 @@ Then open `http://localhost:4173/`. To deploy on Vercel, connect this repository
 - Keep an eye on the live area badge next to your mallet; as soon as it turns emerald green, follow the return arrow straight back to your start anchor.
 - Remaining resonance hearts award bonus points at the end of every stage.
 - Visual feedback includes beveled rosewood marimba tiles, harmonic strike ripples, a 2-bone jointed brass planimeter arm, tidal wave ribbons, and a glowing 3D Three.js amphitheater intro.
+- Accessibility features include `prefers-reduced-motion` support across CSS and WebGL animations, keyboard-navigable walkthrough controls with focus restoration, and ARIA live/pressed state annotations.
