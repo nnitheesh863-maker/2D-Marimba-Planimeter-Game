@@ -4,6 +4,9 @@
    ========================================================================== */
 
 const hasGSAP = typeof window.gsap !== 'undefined';
+const reduceMotion = Boolean(
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+);
 
 // Offscreen radial gradient texture used for the central planimeter's additive glow sprite
 function createGlowTexture(innerColor, midColor) {
@@ -289,7 +292,7 @@ async function initGlowingThreeScene() {
     const pyTo = hasGSAP ? window.gsap.quickTo(camOffset, 'y', { duration: 0.65, ease: 'power3.out' }) : () => {};
 
     window.addEventListener('pointermove', (e) => {
-      if (mode !== 'landing') return;
+      if (mode !== 'landing' || reduceMotion) return;
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       pxTo(nx * 1.5);
@@ -314,8 +317,9 @@ async function initGlowingThreeScene() {
     function animate() {
       timer.update();
       if (mode === 'paused') return;
-      const delta = Math.min(timer.getDelta(), 0.05);
-      const elapsed = timer.getElapsed();
+      const motionScale = reduceMotion ? 0.25 : 1;
+      const delta = Math.min(timer.getDelta(), 0.05) * motionScale;
+      const elapsed = timer.getElapsed() * motionScale;
 
       if (mode === 'loading') {
         armPivot.rotation.y += delta * 2.4;
