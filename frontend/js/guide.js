@@ -133,6 +133,7 @@
 
   let stepIdx = 0;
   let onStartCallback = null;
+  let lastFocusedEl = null;
 
   // Renders the active walkthrough card, SVG diagram, and step indicator dots
   function render() {
@@ -170,25 +171,37 @@
 
   function open(step = 0) {
     const modal = document.getElementById('guide-modal');
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     stepIdx = step;
     render();
     modal.classList.remove('hidden-layer');
+    modal.setAttribute('aria-hidden', 'false');
     if (hasGSAP) {
       global.gsap.fromTo(modal, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22 });
       global.gsap.fromTo('#guide-card', { y: 20, scale: 0.95, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.3, ease: 'back.out(1.4)' });
     }
+    const closeBtn = document.getElementById('guide-close-btn');
+    if (closeBtn) closeBtn.focus();
   }
 
   function close() {
     const modal = document.getElementById('guide-modal');
+    const finishClose = () => {
+      modal.classList.add('hidden-layer');
+      modal.setAttribute('aria-hidden', 'true');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
+    };
     if (hasGSAP) {
       global.gsap.to(modal, {
         autoAlpha: 0,
         duration: 0.18,
-        onComplete: () => modal.classList.add('hidden-layer')
+        onComplete: finishClose
       });
     } else {
-      modal.classList.add('hidden-layer');
+      finishClose();
     }
   }
 
