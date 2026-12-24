@@ -38,6 +38,7 @@
   const BAR_COLORS = ['#ff3b6b', '#ff8c42', '#ffd166', '#00f5d4', '#38bdf8', '#a855f7', '#ff5d73', '#ffd166'];
 
   let progress = loadProgress();
+  let lastHudKey = '';
 
   const state = {
     active: false,
@@ -546,6 +547,10 @@
     const enclosed = state.path.length >= 3
       ? lvl.nodes.filter(n => pointInPoly(n.x, n.y, state.path)).length
       : 0;
+    const tideDisplay = lvl.tideActive ? `${state.tidePhase}:${state.tideTimer.toFixed(1)}` : 'CALM';
+    const hudKey = `${lvl.id}|${liveArea}|${enclosed}|${tideDisplay}|${state.offBeatActive}|${state.resonance}|${state.score}`;
+    if (hudKey === lastHudKey) return;
+    lastHudKey = hudKey;
 
     document.getElementById('hud-stage').textContent = `Level ${lvl.id}/${LEVELS.length} • ${lvl.name}`;
 
