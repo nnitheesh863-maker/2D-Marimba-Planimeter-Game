@@ -389,6 +389,12 @@
     const top = state.path[state.path.length - 1];
     state.cursor.x = top.x;
     state.cursor.y = top.y;
+    if (hasGSAP) {
+      global.gsap.to(state.visualPos, { x: top.x, y: top.y, duration: 0.085, ease: 'power2.out', overwrite: 'auto' });
+    } else {
+      state.visualPos.x = top.x;
+      state.visualPos.y = top.y;
+    }
     AudioFX.playMarimba(AudioFX.SCALE[2], 0.12, 0.2);
     updateHUD();
   }
