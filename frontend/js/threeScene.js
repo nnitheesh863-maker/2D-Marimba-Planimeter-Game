@@ -382,11 +382,21 @@ async function initGlowingThreeScene() {
 
     renderer.setAnimationLoop(animate);
 
+    const onContextLost = (e) => {
+      e.preventDefault();
+      renderer.setAnimationLoop(null);
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost, false);
+
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
-      if (composer) composer.setSize(window.innerWidth, window.innerHeight);
+      if (composer) {
+        composer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        composer.setSize(window.innerWidth, window.innerHeight);
+      }
     });
   } catch (err) {
     console.warn('3D WebGL fallback active:', err);
