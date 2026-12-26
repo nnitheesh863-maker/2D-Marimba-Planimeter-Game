@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Mystery Escape Room — A 5-level interactive puzzle adventure game inside an abandoned manor. Find hidden objects, crack codes, solve puzzles, and escape before time runs out." />
+  <title>Mystery Escape Room — Interactive Puzzle Adventure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Atmospheric Ambient Particles Layer -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+    <div class="vignette"></div>
+    <canvas id="dust-canvas"></canvas>
+  </div>
+
+  <!-- ================= MAIN MENU SCREEN ================= -->
+  <section id="menu-screen" class="screen active" aria-label="Main Menu">
+    <div class="menu-shell">
+      <header class="menu-topbar">
+        <div class="brand-badge">
+          <span class="pulse-ember"></span>
+          <span>BLACKWOOD MANOR • 1894</span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="menu-sound-btn" class="icon-btn" aria-pressed="true" title="Toggle Sound">
+            <span class="btn-icon" aria-hidden="true">🔊</span>
+            <span class="btn-label">Sound: On</span>
+          </button>
+          <button type="button" id="menu-reset-btn" class="icon-btn subtle" title="Reset Saved Progress">
+            <span class="btn-icon" aria-hidden="true">↺</span>
+            <span class="btn-label">Reset</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="menu-hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Interactive 5-Room Puzzle Adventure</p>
+          <h1 class="hero-title">MYSTERY<br /><span>ESCAPE ROOM</span></h1>
+          <p class="hero-subtitle">
+            You awaken inside the abandoned Blackwood Manor. The iron front door is sealed tight,
+            the candles burn low, and the clock is ticking. Search every room, gather clues,
+            crack ancient locks, and uncover the secret before midnight consumes the house.
+          </p>
+
+          <div class="menu-buttons">
+            <button type="button" id="start-game-btn" class="btn btn-primary glow-btn">
+              <span>▶ Start Game</span>
+            </button>
+            <button type="button" id="continue-game-btn" class="btn btn-secondary hidden">
+              <span>⟫ Continue Level <b id="continue-level-num">1</b></span>
+            </button>
+            <button type="button" id="how-to-play-btn" class="btn btn-ghost">
+              <span>? How to Play</span>
+            </button>
+          </div>
+
+          <div class="level-preview-strip" id="menu-levels-strip" aria-label="Level Progress"></div>
+        </div>
+
+        <aside class="menu-panels">
+          <div class="glass-panel">
+            <h2 class="panel-heading">📜 Instructions</h2>
+            <ul class="instruction-list">
+              <li><strong>Click Objects</strong> in each room to inspect shadows, drawers, books, and relics.</li>
+              <li><strong>Collect Items</strong> into your inventory and select keys to unlock sealed doors.</li>
+              <li><strong>Solve 7 Puzzle Types:</strong> hidden objects, anagrams, passwords, sequences, math codes, memory match, and patterns.</li>
+              <li><strong>Beat the Clock:</strong> every level awards points; use <em>Hint</em> sparingly if stuck.</li>
+            </ul>
+          </div>
+
+          <div class="glass-panel compact">
+            <h2 class="panel-heading">🕯️ About Game</h2>
+            <p class="about-text">
+              Built with HTML5, CSS3, modular JavaScript, procedural Web Audio SFX, bespoke SVG room scenes,
+              and browser <code>localStorage</code> auto-save. Progress through all 5 locked wings to achieve your escape rank.
+            </p>
+            <div class="save-meta" id="menu-save-meta">
+              <span>Progress: <b id="meta-progress">0 / 5 Escaped</b></span>
+              <span>Best Score: <b id="meta-best-score">0</b></span>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </section>
