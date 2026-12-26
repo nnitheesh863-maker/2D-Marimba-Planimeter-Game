@@ -368,3 +368,183 @@
             <circle cx="95" cy="96" r="14" fill="#e4b86a"/>
           </g>
         </svg>
+      `,
+      hotspots: [
+        { id: 'l3_chalkboard', label: 'Sequence Chalkboard', icon: '⚡', x: 23.7, y: 31, w: 30, h: 28, type: 'puzzle' },
+        { id: 'l3_equations', label: 'Reagent Formula Board', icon: '🧪', x: 76.2, y: 32.5, w: 24, h: 22, type: 'clue' },
+        { id: 'l3_flasks', label: 'Bubbling Flasks', icon: '⚗️', x: 23.5, y: 56, w: 26, h: 16, type: 'clue' },
+        { id: 'l3_safe', label: '3-Digit Lab Safe', icon: '🔐', x: 75.8, y: 68.5, w: 16, h: 28, type: 'puzzle' },
+        { id: 'l3_door', label: 'Steel Laboratory Door', icon: '🚪', x: 50, y: 49, w: 14, h: 47, type: 'door' }
+      ]
+    },
+    {
+      id: 4,
+      title: 'The Mystery Hall',
+      subtitle: 'Complete the Memory Shrine, identify the Moon Portrait, and solve the Pattern Lock.',
+      objective: 'Find the hidden objects, beat the Memory Match, and claim the Final Master Key.',
+      timeLimit: 390,
+      hints: [
+        'Inspect the 4 Portraits and find the one featuring a Crescent Moon & Pocket Watch. Then match all 6 relic pairs at the Gilded Mirror.',
+        'In the Pattern Lock, the repeating cycle is Moon → Star → Key. Pick the missing symbol to open the glass dome and claim the Final Key.'
+      ],
+      svg: `
+        <svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="l4-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1b1224"/>
+              <stop offset="100%" stop-color="#0d0913"/>
+            </linearGradient>
+            <radialGradient id="l4-spot" cx="50%" cy="62%" r="32%">
+              <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="1200" height="475" fill="url(#l4-wall)"/>
+          <rect y="475" width="1200" height="200" fill="#17121f"/>
+          <!-- Crimson carpet runner -->
+          <polygon points="500,475 700,475 840,675 360,675" fill="#521626" stroke="#c89b54" stroke-width="4"/>
+          <rect width="1200" height="675" fill="url(#l4-spot)"/>
+
+          <!-- Vaulted Arch Exit -->
+          <g transform="translate(505, 130)">
+            <path d="M0 345 L0 95 A95 95 0 0 1 190 95 L190 345 Z" fill="#140d1d" stroke="#c89b54" stroke-width="7"/>
+            <path d="M18 345 L18 98 A77 77 0 0 1 172 98 L172 345 Z" fill="#23162d" stroke="#6c4d24" stroke-width="3"/>
+            <!-- Rune circle on door -->
+            <circle cx="95" cy="185" r="34" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="8 5"/>
+            <text x="95" y="194" text-anchor="middle" fill="#e9d5ff" font-size="24">☾</text>
+          </g>
+
+          <!-- Left Portrait Gallery (Picture ID Puzzle) -->
+          <g transform="translate(110, 145)">
+            <rect width="265" height="220" rx="10" fill="#22172b" stroke="#e4b86a" stroke-width="4"/>
+            <rect x="20" y="20" width="100" height="82" fill="#131020" stroke="#c89b54" stroke-width="2"/>
+            <circle cx="70" cy="54" r="16" fill="#ffd98a" opacity="0.6"/>
+            <rect x="145" y="20" width="100" height="82" fill="#131c2e" stroke="#5eead4" stroke-width="2"/>
+            <text x="195" y="70" text-anchor="middle" fill="#bae6fd" font-size="30">☾</text>
+            <rect x="20" y="118" width="100" height="82" fill="#261419" stroke="#c89b54" stroke-width="2"/>
+            <text x="70" y="168" text-anchor="middle" fill="#fda4af" font-size="26">🌹</text>
+            <rect x="145" y="118" width="100" height="82" fill="#16211d" stroke="#c89b54" stroke-width="2"/>
+            <text x="195" y="168" text-anchor="middle" fill="#86efac" font-size="26">🕯️</text>
+          </g>
+
+          <!-- Right Gilded Memory Mirror -->
+          <g transform="translate(835, 130)">
+            <ellipse cx="120" cy="145" rx="102" ry="132" fill="#2e2038" stroke="#e4b86a" stroke-width="8"/>
+            <ellipse cx="120" cy="145" rx="84" ry="112" fill="#131829" stroke="#5eead4" stroke-width="2" opacity="0.9"/>
+            <path d="M70 85 L155 65 L120 140 Z" fill="#5eead4" opacity="0.1"/>
+            <text x="120" y="154" text-anchor="middle" fill="#c2fff5" font-family="Cinzel,serif" font-size="16" letter-spacing="2">MEMORY</text>
+          </g>
+
+          <!-- Central Velvet Pedestal (Final Key under Pattern Dome) -->
+          <g transform="translate(555, 455)">
+            <rect x="-10" y="55" width="110" height="90" rx="6" fill="#2b1725" stroke="#c89b54" stroke-width="3"/>
+            <rect x="-20" y="45" width="130" height="16" rx="4" fill="#6b1d33" stroke="#e4b86a" stroke-width="2"/>
+            <!-- Glass Dome -->
+            <path d="M4,45 A41,45 0 0 1 86,45 Z" fill="rgba(186,230,253,0.16)" stroke="#bae6fd" stroke-width="2"/>
+            <text x="45" y="34" text-anchor="middle" fill="#ffd98a" font-size="26">🗝️</text>
+          </g>
+
+          <!-- Hidden Relic Candles (Left & Right) -->
+          <g transform="translate(415, 365)">
+            <rect width="20" height="75" fill="#d9cbb8"/>
+            <ellipse cx="10" cy="-8" rx="7" ry="13" fill="#ffd98a" class="candle-flame"/>
+          </g>
+          <g transform="translate(765, 365)">
+            <rect width="20" height="75" fill="#d9cbb8"/>
+            <ellipse cx="10" cy="-8" rx="7" ry="13" fill="#ffd98a" class="candle-flame alt"/>
+          </g>
+        </svg>
+      `,
+      hotspots: [
+        { id: 'l4_portraits', label: 'Portrait Gallery (Picture ID)', icon: '🖼️', x: 20.2, y: 38, w: 22, h: 33, type: 'puzzle' },
+        { id: 'l4_mirror', label: 'Gilded Mirror (Memory Match)', icon: '🪞', x: 79.5, y: 40.5, w: 18, h: 39, type: 'puzzle' },
+        { id: 'l4_pedestal', label: 'Key Pedestal (Pattern Lock)', icon: '🗝️', x: 50, y: 74, w: 12, h: 18, type: 'puzzle' },
+        { id: 'l4_hidden_relic', label: 'Sconce Alcove (Hidden Object)', icon: '🪶', x: 35.4, y: 60, w: 8, h: 16, type: 'hidden' },
+        { id: 'l4_door', label: 'Hallway Arch Door', icon: '🚪', x: 50, y: 41, w: 16, h: 35, type: 'door' }
+      ]
+    },
+    {
+      id: 5,
+      title: 'The Final Escape',
+      subtitle: 'Combine every clue from the manor to shatter all 3 seals on the Grand Exit Gate.',
+      objective: 'Unlock the Clockwork Seal, Cipher Seal, and Master Keyhole to escape Blackwood Manor!',
+      timeLimit: 360,
+      hints: [
+        'Open your Clue Journal (J) to review every discovery from Levels 1–4.',
+        'Clock Seal: 3:15 • Cipher Seal: Password SHADE & Sequence 42 • Final Seal: Equip the Final Master Key and pick the Moon (☾) sigil.'
+      ],
+      svg: `
+        <svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="l5-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e2a47"/>
+              <stop offset="55%" stop-color="#161428"/>
+              <stop offset="100%" stop-color="#09070f"/>
+            </linearGradient>
+            <radialGradient id="l5-dawn" cx="50%" cy="22%" r="48%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.34"/>
+              <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="1200" height="675" fill="url(#l5-sky)"/>
+          <rect width="1200" height="675" fill="url(#l5-dawn)"/>
+
+          <!-- Grand Double Staircases -->
+          <polygon points="0,330 340,460 340,675 0,675" fill="#18121f" stroke="#3b2b3d" stroke-width="3"/>
+          <polygon points="1200,330 860,460 860,675 1200,675" fill="#18121f" stroke="#3b2b3d" stroke-width="3"/>
+          <!-- Marble Floor -->
+          <polygon points="340,460 860,460 1180,675 20,675" fill="#13101a" stroke="#c89b54" stroke-width="3"/>
+
+          <!-- Sunrise Transom Window -->
+          <g transform="translate(600, 175)">
+            <path d="M-190,0 A190,140 0 0 1 190,0 Z" fill="#1c3554" stroke="#e4b86a" stroke-width="8"/>
+            <path d="M-140,0 A140,102 0 0 1 140,0 Z" fill="#f59e0b" opacity="0.22"/>
+            <line x1="0" y1="-140" x2="0" y2="0" stroke="#e4b86a" stroke-width="4"/>
+            <line x1="-100" y1="-100" x2="0" y2="0" stroke="#e4b86a" stroke-width="3"/>
+            <line x1="100" y1="-100" x2="0" y2="0" stroke="#e4b86a" stroke-width="3"/>
+          </g>
+
+          <!-- Colossal 3-Seal Grand Exit Gate -->
+          <g transform="translate(425, 175)">
+            <rect x="-18" y="-12" width="386" height="312" rx="8" fill="#2c221d" stroke="#e4b86a" stroke-width="6"/>
+            <rect width="172" height="295" fill="#17121b" stroke="#4b372c" stroke-width="3"/>
+            <rect x="178" y="0" width="172" height="295" fill="#17121b" stroke="#4b372c" stroke-width="3"/>
+            <!-- 3 Glowing Seal Rings -->
+            <circle cx="88" cy="118" r="24" fill="#0d111a" stroke="#ffd98a" stroke-width="4"/>
+            <text x="88" y="124" text-anchor="middle" fill="#ffd98a" font-size="18">🕰️</text>
+            <circle cx="175" cy="175" r="28" fill="#0d111a" stroke="#5eead4" stroke-width="4"/>
+            <text x="175" y="182" text-anchor="middle" fill="#5eead4" font-size="18">🔐</text>
+            <circle cx="262" cy="118" r="24" fill="#0d111a" stroke="#a78bfa" stroke-width="4"/>
+            <text x="262" y="124" text-anchor="middle" fill="#e9d5ff" font-size="18">☾</text>
+          </g>
+
+          <!-- Clue Altar Pedestal (Left) -->
+          <g transform="translate(185, 370)">
+            <rect width="120" height="125" rx="8" fill="#221926" stroke="#c89b54" stroke-width="3"/>
+            <rect x="20" y="18" width="80" height="58" fill="#120d17" stroke="#5eead4" stroke-width="2"/>
+            <text x="60" y="52" text-anchor="middle" fill="#ffd98a" font-family="JetBrains Mono,monospace" font-size="12">CLUES</text>
+          </g>
+
+          <!-- Torches -->
+          <g transform="translate(360, 265)">
+            <rect width="14" height="55" fill="#523716"/>
+            <ellipse cx="7" cy="-10" rx="10" ry="18" fill="#ffd98a" class="candle-flame"/>
+          </g>
+          <g transform="translate(826, 265)">
+            <rect width="14" height="55" fill="#523716"/>
+            <ellipse cx="7" cy="-10" rx="10" ry="18" fill="#ffd98a" class="candle-flame alt"/>
+          </g>
+        </svg>
+      `,
+      hotspots: [
+        { id: 'l5_altar', label: 'Clue Summary Altar', icon: '📓', x: 20.5, y: 63, w: 12, h: 20, type: 'clue' },
+        { id: 'l5_exit_gate', label: 'Grand 3-Seal Exit Gate', icon: '🚪', x: 50, y: 49, w: 32, h: 46, type: 'door' }
+      ]
+    }
+  ];
+
+  global.EscapeRooms = ROOMS;
+})(window);
