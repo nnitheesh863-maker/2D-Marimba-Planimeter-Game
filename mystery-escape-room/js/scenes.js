@@ -183,3 +183,188 @@
           <polygon points="0,505 1200,505 1200,675 0,675" fill="#1b1210"/>
           <rect width="1200" height="675" fill="url(#l2-green)"/>
 
+          <!-- Stained Glass Oculus -->
+          <g transform="translate(600, 108)">
+            <circle r="68" fill="#1d2238" stroke="#c89b54" stroke-width="8"/>
+            <circle r="52" fill="#233b4a" opacity="0.75"/>
+            <polygon points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14" fill="#e4b86a" opacity="0.45"/>
+          </g>
+
+          <!-- Left Towering Bookcase -->
+          <g transform="translate(65, 95)">
+            <rect width="310" height="420" fill="#241510" stroke="#4f3322" stroke-width="5"/>
+            <g fill="#382218">
+              <rect x="14" y="18" width="282" height="84"/>
+              <rect x="14" y="116" width="282" height="84"/>
+              <rect x="14" y="214" width="282" height="84"/>
+              <rect x="14" y="312" width="282" height="84"/>
+            </g>
+            <!-- Books -->
+            <g>
+              <rect x="26" y="34" width="18" height="68" fill="#5c1f2e"/><rect x="48" y="28" width="16" height="74" fill="#1d3b42"/>
+              <rect x="68" y="38" width="20" height="64" fill="#3a2f4d"/><rect x="94" y="32" width="18" height="70" fill="#6b4423"/>
+              <!-- Glowing hidden book #1 -->
+              <rect x="180" y="130" width="22" height="70" fill="#e4b86a" stroke="#fff3c4" stroke-width="2"/>
+              <rect x="208" y="136" width="18" height="64" fill="#25364a"/>
+              <rect x="230" y="128" width="20" height="72" fill="#4f2233"/>
+              <rect x="52" y="230" width="22" height="68" fill="#284238"/>
+              <rect x="80" y="226" width="18" height="72" fill="#593b21"/>
+              <rect x="104" y="236" width="22" height="62" fill="#4a1e2e"/>
+              <rect x="140" y="326" width="20" height="70" fill="#28374f"/>
+              <rect x="166" y="334" width="18" height="62" fill="#634022"/>
+            </g>
+          </g>
+
+          <!-- Right Towering Bookcase -->
+          <g transform="translate(825, 95)">
+            <rect width="310" height="420" fill="#241510" stroke="#4f3322" stroke-width="5"/>
+            <g fill="#382218">
+              <rect x="14" y="18" width="282" height="84"/>
+              <rect x="14" y="116" width="282" height="84"/>
+              <rect x="14" y="214" width="282" height="84"/>
+              <rect x="14" y="312" width="282" height="84"/>
+            </g>
+            <g>
+              <rect x="42" y="30" width="20" height="72" fill="#26433c"/><rect x="68" y="36" width="18" height="66" fill="#572634"/>
+              <rect x="118" y="228" width="22" height="70" fill="#5eead4" opacity="0.82" stroke="#d9fff8" stroke-width="2"/>
+              <rect x="146" y="234" width="18" height="64" fill="#3a283f"/>
+              <rect x="170" y="224" width="20" height="74" fill="#613f20"/>
+              <rect x="200" y="328" width="20" height="68" fill="#4d2430"/>
+              <rect x="226" y="332" width="22" height="64" fill="#233745"/>
+            </g>
+          </g>
+
+          <!-- Secret Rotating Bookshelf Door (Center) -->
+          <g transform="translate(475, 200)">
+            <rect x="-12" y="-12" width="274" height="318" rx="8" fill="#3b2619" stroke="#c89b54" stroke-width="4"/>
+            <rect width="250" height="305" fill="#231510"/>
+            <rect x="20" y="22" width="210" height="80" fill="#170f0c"/>
+            <rect x="20" y="120" width="210" height="80" fill="#170f0c"/>
+            <rect x="20" y="216" width="210" height="72" fill="#170f0c"/>
+            <!-- Books silhouette -->
+            <rect x="36" y="36" width="18" height="66" fill="#4e232c"/>
+            <rect x="60" y="42" width="20" height="60" fill="#263847"/>
+            <rect x="165" y="132" width="18" height="68" fill="#473355"/>
+            <!-- Glowing Brass Cipher Lock -->
+            <rect x="82" y="136" width="86" height="44" rx="8" fill="#120d17" stroke="#e4b86a" stroke-width="3"/>
+            <text x="125" y="163" text-anchor="middle" fill="#ffd98a" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">CIPHER</text>
+          </g>
+
+          <!-- Reading Table with Banker Lamp & Tome -->
+          <g transform="translate(410, 465)">
+            <rect x="0" y="28" width="380" height="26" rx="4" fill="#4b2d1d" stroke="#22130c" stroke-width="2"/>
+            <rect x="28" y="54" width="22" height="106" fill="#2d1a11"/>
+            <rect x="330" y="54" width="22" height="106" fill="#2d1a11"/>
+            <!-- Green banker lamp -->
+            <rect x="40" y="18" width="44" height="10" rx="3" fill="#c89b54"/>
+            <rect x="59" y="-22" width="6" height="40" fill="#c89b54"/>
+            <path d="M36,-20 Q62,-44 88,-20 Z" fill="#10b981" stroke="#6ee7b7" stroke-width="2"/>
+            <!-- Open ancient book -->
+            <path d="M150,26 L210,16 L270,26 L270,10 L210,2 L150,10 Z" fill="#efe2c6" stroke="#b58d46" stroke-width="2"/>
+            <line x1="210" y1="2" x2="210" y2="26" stroke="#785e3a" stroke-width="2"/>
+            <!-- Floating Scroll / Book #3 -->
+            <rect x="300" y="10" width="52" height="18" rx="4" fill="#a78bfa" stroke="#e9d5ff" stroke-width="1.5"/>
+          </g>
+        </svg>
+      `,
+      hotspots: [
+        { id: 'l2_book_left', label: 'Gilded Folio (Book I)', icon: '📕', x: 21.5, y: 39, w: 9, h: 14, type: 'hidden' },
+        { id: 'l2_book_right', label: 'Teal Grimoire (Book II)', icon: '📗', x: 80, y: 53, w: 9, h: 14, type: 'hidden' },
+        { id: 'l2_book_table', label: 'Violet Ledger (Book III)', icon: '📘', x: 61.5, y: 70, w: 9, h: 10, type: 'hidden' },
+        { id: 'l2_word_tome', label: 'Cipher Tome (Word Puzzle)', icon: '📜', x: 51.5, y: 70, w: 12, h: 12, type: 'puzzle' },
+        { id: 'l2_secret_door', label: 'Rotating Bookshelf Lock', icon: '🚪', x: 50, y: 52, w: 20, h: 42, type: 'door' }
+      ]
+    },
+    {
+      id: 3,
+      title: 'The Dark Laboratory',
+      subtitle: 'Crack the sequence terminal and alchemical reagent equations to unlock the steel door.',
+      objective: 'Solve the Chalkboard Sequence and open the 3-digit Reagent Safe.',
+      timeLimit: 360,
+      hints: [
+        'For the sequence 2, 6, 12, 20, 30, look at the gaps: +4, +6, +8, +10... what comes next?',
+        'Reagent math: 2C = 8 gives C=4; C+A = 11 gives A=7; A+2Z = 25 gives Z=9. The safe code is 479, and the sequence answer is 42.'
+      ],
+      svg: `
+        <svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="l3-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f1720"/>
+              <stop offset="100%" stop-color="#080c12"/>
+            </linearGradient>
+            <radialGradient id="l3-glow" cx="30%" cy="56%" r="36%">
+              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="1200" height="495" fill="url(#l3-wall)"/>
+          <rect y="495" width="1200" height="180" fill="#11161c"/>
+          <!-- Stone brick lines -->
+          <g stroke="#1b2633" stroke-width="2" opacity="0.45">
+            <line x1="0" y1="110" x2="1200" y2="110"/><line x1="0" y1="220" x2="1200" y2="220"/>
+            <line x1="0" y1="330" x2="1200" y2="330"/><line x1="0" y1="440" x2="1200" y2="440"/>
+          </g>
+          <rect width="1200" height="675" fill="url(#l3-glow)"/>
+
+          <!-- Slate Chalkboard (Sequence Puzzle) -->
+          <g transform="translate(105, 115)">
+            <rect x="-10" y="-10" width="380" height="205" rx="6" fill="#3a291f" stroke="#644a38" stroke-width="3"/>
+            <rect width="360" height="185" fill="#102124"/>
+            <text x="180" y="45" text-anchor="middle" fill="#99f6e4" font-family="JetBrains Mono,monospace" font-size="18" opacity="0.85">VOLTAGE SEQUENCE</text>
+            <text x="180" y="102" text-anchor="middle" fill="#ffd98a" font-family="JetBrains Mono,monospace" font-size="26" font-weight="700">2, 6, 12, 20, 30, ?</text>
+            <text x="180" y="148" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono,monospace" font-size="14" opacity="0.7">+4   +6   +8   +10  ...</text>
+          </g>
+
+          <!-- Copper Pipes -->
+          <g stroke="#b87333" stroke-width="10" fill="none" opacity="0.65">
+            <path d="M510 0 V140 H690 V0"/>
+            <path d="M1080 0 V310 H980"/>
+          </g>
+
+          <!-- Riveted Steel Laboratory Door -->
+          <g transform="translate(520, 175)">
+            <rect x="-14" y="-12" width="188" height="332" rx="10" fill="#1f2933" stroke="#475569" stroke-width="5"/>
+            <rect width="160" height="320" rx="4" fill="#27323f" stroke="#111827" stroke-width="3"/>
+            <!-- Porthole window -->
+            <circle cx="80" cy="110" r="36" fill="#0d1b24" stroke="#94a3b8" stroke-width="6"/>
+            <circle cx="80" cy="110" r="24" fill="#14b8a6" opacity="0.22"/>
+            <!-- Wheel Lock -->
+            <circle cx="80" cy="212" r="28" fill="none" stroke="#e4b86a" stroke-width="6"/>
+            <line x1="52" y1="212" x2="108" y2="212" stroke="#e4b86a" stroke-width="4"/>
+            <line x1="80" y1="184" x2="80" y2="240" stroke="#e4b86a" stroke-width="4"/>
+          </g>
+
+          <!-- Lab Bench with Glowing Flasks -->
+          <g transform="translate(95, 390)">
+            <rect width="380" height="24" rx="4" fill="#2f3b47" stroke="#0f172a" stroke-width="2"/>
+            <rect x="20" y="24" width="22" height="145" fill="#1d252e"/>
+            <rect x="338" y="24" width="22" height="145" fill="#1d252e"/>
+            <!-- Flask Crimson -->
+            <path d="M75,-60 L75,-28 L48,0 L114,0 L87,-28 L87,-60 Z" fill="#f43f5e" opacity="0.82" stroke="#fda4af" stroke-width="2"/>
+            <circle cx="81" cy="-16" r="5" fill="#ffe4e6" class="bubble-rise"/>
+            <!-- Flask Amber -->
+            <path d="M180,-72 L180,-34 L154,0 L218,0 L192,-34 L192,-72 Z" fill="#f59e0b" opacity="0.82" stroke="#fde68a" stroke-width="2"/>
+            <circle cx="186" cy="-18" r="5" fill="#fef3c7" class="bubble-rise" style="animation-delay:-1s"/>
+            <!-- Flask Azure -->
+            <path d="M285,-64 L285,-30 L260,0 L322,0 L297,-30 L297,-64 Z" fill="#38bdf8" opacity="0.82" stroke="#bae6fd" stroke-width="2"/>
+            <circle cx="291" cy="-14" r="5" fill="#e0f2fe" class="bubble-rise" style="animation-delay:-2s"/>
+          </g>
+
+          <!-- Wall Equation Plaque -->
+          <g transform="translate(770, 145)">
+            <rect width="290" height="150" rx="8" fill="#141e27" stroke="#5eead4" stroke-width="2.5"/>
+            <text x="145" y="34" text-anchor="middle" fill="#5eead4" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700">REAGENT EQUATIONS</text>
+            <text x="145" y="68" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono,monospace" font-size="18">2 × Crimson = 8</text>
+            <text x="145" y="98" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono,monospace" font-size="18">Crimson + Amber = 11</text>
+            <text x="145" y="128" text-anchor="middle" fill="#bae6fd" font-family="JetBrains Mono,monospace" font-size="18">Amber + 2 × Azure = 25</text>
+          </g>
+
+          <!-- Heavy Brass Combination Safe -->
+          <g transform="translate(815, 365)">
+            <rect width="190" height="195" rx="12" fill="#252c36" stroke="#c89b54" stroke-width="5"/>
+            <rect x="20" y="20" width="150" height="155" rx="6" fill="#181f27" stroke="#475569" stroke-width="2"/>
+            <circle cx="95" cy="96" r="40" fill="#11161d" stroke="#e4b86a" stroke-width="5"/>
+            <circle cx="95" cy="96" r="14" fill="#e4b86a"/>
+          </g>
+        </svg>
