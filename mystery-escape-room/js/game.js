@@ -293,3 +293,298 @@
       state.timeLeft -= 1;
       if (state.timeLeft <= 30 && state.timeLeft > 0) AudioFX.playTick();
       updateHUD();
+
+      if (state.timeLeft <= 0) {
+        state.timeLeft = 0;
+        triggerGameOver();
+      } else if (state.timeLeft % 5 === 0) {
+        persist();
+      }
+    }, 1000);
+  }
+
+  // ---------- RENDER MENU ----------
+  function renderMenu() {
+    const strip = document.getElementById('menu-levels-strip');
+    strip.innerHTML = '';
+
+    ROOMS.forEach(room => {
+      const unlocked = room.id <= state.unlockedLevel;
+      const done = state.completedLevels.includes(room.id);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `menu-level-card ${done ? 'completed' : unlocked ? 'unlocked' : 'locked'}`;
+      card.disabled = !unlocked;
+      card.innerHTML = `
+        <div class="ml-num"><span>LVL ${room.id}</span><span>${done ? '✓' : unlocked ? '▸' : '🔒'}</span></div>
+        <div class="ml-name">${room.title}</div>
+      `;
+      card.addEventListener('click', () => {
+        if (!unlocked) return;
+        AudioFX.unlockAudio();
+        AudioFX.playClick();
+        enterGame(room.id);
+      });
+      strip.appendChild(card);
+    });
+
+    const hasProgress = state.unlockedLevel > 1 || state.completedLevels.length > 0 || state.clues.length > 0;
+    const contBtn = document.getElementById('continue-game-btn');
+    contBtn.classList.toggle('hidden', !hasProgress);
+    document.getElementById('continue-level-num').textContent = String(state.currentLevel);
+
+    document.getElementById('meta-progress').textContent = `${state.completedLevels.length} / ${ROOMS.length} Escaped`;
+    document.getElementById('meta-best-score').textContent = String(state.bestScore);
+    syncSoundButtons();
+  }
+
+  // ---------- RENDER GAMEPLAY ----------
+  function updateHUD() {
+    const room = getRoom();
+    document.getElementById('hud-level-label').textContent = `LEVEL ${room.id} / ${ROOMS.length}`;
+    document.getElementById('hud-room-name').textContent = room.title;
+    document.getElementById('hud-timer').textContent = formatTime(state.timeLeft);
+    document.getElementById('hud-timer-box').classList.toggle('warning', state.timeLeft <= 60);
+    document.getElementById('hud-score').textContent = String(state.score);
+    document.getElementById('hud-clues-count').textContent = `${state.clues.length}/5`;
+    document.getElementById('hud-hints-left').textContent = String(state.hintsLeft);
+    document.getElementById('objective-text').textContent = room.objective;
+  }
+
+  function renderInventory() {
+    const slotsEl = document.getElementById('inventory-slots');
+    slotsEl.innerHTML = '';
+
+    if (state.inventory.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'inv-slot empty';
+      empty.textContent = 'No items yet';
+      slotsEl.appendChild(empty);
+      document.getElementById('selected-item-hint').textContent = 'Collect keys & relics in the room';
+      return;
+    }
+
+    state.inventory.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isSelected = state.selectedItem === item.id;
+      btn.className = `inv-slot ${isSelected ? 'selected' : ''} ${item.used ? 'used' : ''}`;
+      btn.innerHTML = `<span>${item.icon}</span><span>${item.name}</span>`;
+      btn.title = item.desc || item.name;
+      btn.addEventListener('click', () => {
+        if (item.used) return;
+        state.selectedItem = isSelected ? null : item.id;
+        AudioFX.playClick();
+        renderInventory();
+      });
+      slotsEl.appendChild(btn);
+    });
+
+    const active = state.inventory.find(i => i.id === state.selectedItem);
+    document.getElementById('selected-item-hint').textContent = active
+      ? `Equipped: ${active.icon} ${active.name}`
+      : 'Click an item to equip it';
+  }
+
+  function renderLevelPills() {
+    const pills = document.getElementById('hud-level-pills');
+    pills.innerHTML = '';
+    ROOMS.forEach(r => {
+      const unlocked = r.id <= state.unlockedLevel;
+      const done = state.completedLevels.includes(r.id);
+      const active = r.id === state.currentLevel;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `lvl-pill ${active ? 'active' : ''} ${done ? 'completed' : ''} ${unlocked ? 'unlocked' : 'locked'}`;
+      btn.disabled = !unlocked;
+      btn.innerHTML = `<span>L${r.id}</span><span>${done ? '✓' : unlocked ? '•' : '🔒'}</span>`;
+      btn.title = unlocked ? r.title : `Unlock Level ${r.id - 1} first`;
+      btn.addEventListener('click', () => {
+        if (!unlocked || r.id === state.currentLevel) return;
+        AudioFX.playClick();
+        loadRoom(r.id, true);
+      });
+      pills.appendChild(btn);
+    });
+  }
+
+  function renderHotspots() {
+    const room = getRoom();
+    hotspotsLayer.innerHTML = '';
+    room.hotspots.forEach(hs => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const solved = state.solvedHotspots.includes(hs.id);
+      btn.className = `hotspot ${solved ? 'solved' : ''}`;
+      btn.style.left = `${hs.x}%`;
+      btn.style.top = `${hs.y}%`;
+      btn.style.width = `${hs.w}%`;
+      btn.style.height = `${hs.h}%`;
+      btn.setAttribute('aria-label', hs.label);
+      btn.innerHTML = `
+        <span class="hotspot-label">${hs.label}${solved ? ' ✓' : ''}</span>
+        <span class="hotspot-pin" aria-hidden="true">${solved ? '✓' : hs.icon}</span>
+      `;
+      btn.addEventListener('click', () => handleHotspot(hs));
+      hotspotsLayer.appendChild(btn);
+    });
+  }
+
+  function loadRoom(levelNum, withCurtain = true) {
+    const room = getRoom(levelNum);
+    state.currentLevel = room.id;
+    state.timeLeft = room.timeLimit;
+    persist();
+
+    const applyScene = () => {
+      sceneArt.innerHTML = room.svg;
+      renderHotspots();
+      renderInventory();
+      renderLevelPills();
+      updateHUD();
+    };
+
+    if (withCurtain) {
+      document.getElementById('curtain-level').textContent = `LEVEL ${room.id} OF ${ROOMS.length}`;
+      document.getElementById('curtain-title').textContent = room.title;
+      document.getElementById('curtain-desc').textContent = room.subtitle;
+      roomCurtain.classList.add('show');
+      setTimeout(() => {
+        applyScene();
+        setTimeout(() => roomCurtain.classList.remove('show'), 520);
+      }, 360);
+    } else {
+      applyScene();
+    }
+  }
+
+  function enterGame(levelNum = state.currentLevel) {
+    mode = 'playing';
+    menuScreen.classList.remove('active');
+    gameScreen.classList.add('active');
+    victoryModal.classList.add('hidden');
+    gameoverModal.classList.add('hidden');
+    loadRoom(levelNum, true);
+    startTimerLoop();
+  }
+
+  function returnToMenu() {
+    mode = 'menu';
+    stopTimerLoop();
+    closeAllModals();
+    victoryModal.classList.add('hidden');
+    gameoverModal.classList.add('hidden');
+    gameScreen.classList.remove('active');
+    menuScreen.classList.add('active');
+    renderMenu();
+  }
+
+  function completeLevel(levelNum) {
+    AudioFX.playDoorUnlock();
+    if (!state.completedLevels.includes(levelNum)) {
+      state.completedLevels.push(levelNum);
+      addScore(200 + Math.floor(state.timeLeft * 1.5));
+    }
+    if (levelNum < ROOMS.length) {
+      state.unlockedLevel = Math.max(state.unlockedLevel, levelNum + 1);
+      persist();
+      showToast('success', `Level ${levelNum} cleared! Entering Level ${levelNum + 1}...`);
+      setTimeout(() => loadRoom(levelNum + 1, true), 650);
+    } else {
+      triggerVictory();
+    }
+  }
+
+  // ---------- HOTSPOT INTERACTIONS ----------
+  function handleHotspot(hs) {
+    if (mode !== 'playing') return;
+    AudioFX.unlockAudio();
+
+    switch (hs.id) {
+      // ===== LEVEL 1: THE LOCKED ROOM =====
+      case 'l1_clock': {
+        AudioFX.playInspect();
+        addClue('c_time', 'Level 1 • Parlor', 'Frozen Wall Clock', 'The antique hands are jammed rigidly at 3:15.');
+        markSolved('l1_clock');
+        openModal({
+          kicker: 'CLUE DISCOVERED',
+          title: 'Frozen Wall Clock',
+          bodyNode: `<p>Thick dust coats the brass pendulum. Both hands are snapped permanently in place at <strong>3:15</strong>.</p><div class="clue-paper">"Remember this hour—every lock in Blackwood Manor obeys the moment time stopped: <strong>3 : 15</strong>."</div>`,
+          footerButtons: [{ label: 'Close', cls: 'btn btn-primary', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l1_painting': {
+        AudioFX.playInspect();
+        markSolved('l1_painting');
+        openModal({
+          kicker: 'OBSERVATION',
+          title: 'Oil Painting of the Manor',
+          bodyNode: `<p>A faded landscape depicts Blackwood Manor beneath a crescent moon. Scratched into the gilded frame corner are the Roman numerals <strong>III</strong> and a tiny etched arrow pointing toward the writing desk.</p>`,
+          footerButtons: [{ label: 'Back to Room', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l1_rug': {
+        addItem({ id: 'wax_token', name: 'Wax Token', icon: '🪙', desc: 'A lucky manor crest coin found under the rug.' });
+        markSolved('l1_rug');
+        openModal({
+          kicker: 'HIDDEN OBJECT FOUND',
+          title: 'Beneath the Curled Rug',
+          bodyNode: `<p>Peeling back the frayed crimson corner reveals a dusty <strong>Wax Token</strong> (+60 pts) and a scrap of linen reading:</p><div class="clue-paper">"The desk lockbox expects three digits from the silent clock on the wall."</div>`,
+          footerButtons: [{ label: 'Pocket Token', cls: 'btn btn-primary', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l1_drawer': {
+        AudioFX.playInspect();
+        markSolved('l1_drawer');
+        openModal({
+          kicker: 'NOTE FOUND',
+          title: 'Desk Drawer',
+          bodyNode: `<p>Inside the rattling drawer lies a folded letter stained with candle wax:</p><div class="clue-paper">"I locked the spare Brass Key inside the desk box. Set its three dials to the hour the clock froze."</div>`,
+          footerButtons: [{ label: 'Close', cls: 'btn btn-primary', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l1_lockbox': {
+        if (state.flags.l1_boxSolved) {
+          openModal({
+            kicker: 'EMPTY BOX',
+            title: 'Brass Lockbox',
+            bodyNode: `<p>The box stands open. You already claimed the <strong>Brass Key</strong> inside.</p>`,
+            footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+          });
+          return;
+        }
+        const api = makePuzzleApi();
+        const wrap = document.createElement('div');
+        wrap.innerHTML = `<p>A heavy brass lockbox bolted to the desk. Set the <strong>3-digit combination</strong> from the room's clock clue to pop it open.</p>`;
+        wrap.appendChild(Puzzles.createDialLock([0, 0, 0], code => {
+          if (code === '315') {
+            state.flags.l1_boxSolved = true;
+            addItem({ id: 'brass_key', name: 'Brass Key', icon: '🔑', desc: 'Unlocks the main oak door in Level 1.' });
+            markSolved('l1_lockbox');
+            AudioFX.playSuccess();
+            setModalFeedback('success', 'Click! The lid springs open and reveals the Brass Key! Equip it in your Inventory to unlock the oak door.');
+            setTimeout(closeAllModals, 1400);
+          } else {
+            api.registerMistake();
+            api.feedback('error', `Code ${code} didn't click. Check the frozen hands on the Wall Clock (H:MM).`);
+          }
+        }));
+        openModal({
+          kicker: 'COMBINATION LOCK',
+          title: 'Brass Lockbox',
+          bodyNode: wrap,
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l1_door': {
+        if (!hasItem('brass_key')) {
+          AudioFX.playError();
+          showToast('error', 'The oak door is locked! Find the hidden Brass Key first.');
+          return;
+        }
+        if (state.selectedItem !== 'brass_key') {
