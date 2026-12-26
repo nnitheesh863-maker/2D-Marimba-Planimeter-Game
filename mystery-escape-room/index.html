@@ -92,3 +92,89 @@
       </main>
     </div>
   </section>
+
+  <!-- ================= GAMEPLAY SCREEN ================= -->
+  <section id="game-screen" class="screen" aria-label="Escape Room Gameplay">
+    <!-- Top HUD -->
+    <header class="game-hud">
+      <div class="hud-left">
+        <button type="button" id="hud-menu-btn" class="hud-btn" title="Main Menu">⌂ Menu</button>
+        <div class="hud-room-info">
+          <span class="hud-kicker" id="hud-level-label">LEVEL 1 / 5</span>
+          <strong class="hud-room-name" id="hud-room-name">The Locked Room</strong>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-stat timer-stat" id="hud-timer-box" aria-live="off">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value mono" id="hud-timer">15:00</span>
+        </div>
+        <div class="hud-stat">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value mono gold" id="hud-score">0</span>
+        </div>
+        <div class="hud-stat hide-xs">
+          <span class="stat-label">CLUES</span>
+          <span class="stat-value mono cyan" id="hud-clues-count">0/0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" id="hud-hint-btn" class="hud-btn hint-btn" title="Get a Hint (H)">
+          💡 Hint <span class="badge-count" id="hud-hints-left">5</span>
+        </button>
+        <button type="button" id="hud-journal-btn" class="hud-btn" title="Clue Journal (J)">
+          📓 Clues
+        </button>
+        <button type="button" id="hud-sound-btn" class="hud-btn icon-only" aria-pressed="true" title="Toggle Sound (M)">🔊</button>
+        <button type="button" id="hud-pause-btn" class="hud-btn icon-only" title="Pause (Esc)">⏸</button>
+        <button type="button" id="hud-restart-btn" class="hud-btn icon-only" title="Restart Level">↻</button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Room Stage -->
+    <main class="stage-wrapper">
+      <div class="room-stage" id="room-stage">
+        <!-- SVG Scene injected dynamically -->
+        <div id="scene-art" class="scene-art" aria-hidden="true"></div>
+
+        <!-- Interactive clickable hotspots injected dynamically -->
+        <div id="hotspots-layer" class="hotspots-layer" role="region" aria-label="Interactive Room Objects"></div>
+
+        <!-- Room Banner Flash / Transition Curtain -->
+        <div id="room-curtain" class="room-curtain" aria-hidden="true">
+          <div class="curtain-text">
+            <span id="curtain-level">LEVEL 1</span>
+            <h2 id="curtain-title">The Locked Room</h2>
+            <p id="curtain-desc">Find a hidden key and uncover the clues inside.</p>
+          </div>
+        </div>
+
+        <!-- Narrative Objective Bar -->
+        <div class="objective-banner" id="objective-banner">
+          <span class="obj-dot"></span>
+          <span id="objective-text">Explore the room by clicking glowing objects.</span>
+        </div>
+
+        <!-- Toast Feedback -->
+        <div id="toast-container" class="toast-container" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Inventory & Level Rail -->
+    <footer class="bottom-dock">
+      <div class="inventory-panel" aria-label="Collected Inventory">
+        <div class="dock-header">
+          <span>🎒 INVENTORY</span>
+          <span class="dock-hint" id="selected-item-hint">Click an item to equip it</span>
+        </div>
+        <div class="inventory-slots" id="inventory-slots"></div>
+      </div>
+
+      <div class="levels-dock" aria-label="Room Navigation">
+        <div class="dock-header">
+          <span>🗺️ MANOR WINGS</span>
+          <span class="dock-hint">Unlock in order</span>
+        </div>
+        <div class="level-pills" id="hud-level-pills"></div>
