@@ -588,3 +588,298 @@
           return;
         }
         if (state.selectedItem !== 'brass_key') {
+          showToast('info', 'Equip the 🔑 Brass Key in your Inventory tray below, then click the door!');
+          return;
+        }
+        markItemUsed('brass_key');
+        markSolved('l1_door');
+        completeLevel(1);
+        break;
+      }
+
+      // ===== LEVEL 2: THE SECRET LIBRARY =====
+      case 'l2_book_left':
+      case 'l2_book_right':
+      case 'l2_book_table': {
+        if (state.solvedHotspots.includes(hs.id)) {
+          showToast('info', 'You already collected this hidden volume.');
+          return;
+        }
+        const meta = {
+          l2_book_left: { id: 'book_1', name: 'Gilded Folio', icon: '📕', note: 'Scrambled letters inside cover: T • N • R' },
+          l2_book_right: { id: 'book_2', name: 'Teal Grimoire', icon: '📗', note: 'Scrambled letters inside cover: A • E' },
+          l2_book_table: { id: 'book_3', name: 'Violet Ledger', icon: '📘', note: 'Scrambled letters inside cover: L • N' }
+        }[hs.id];
+        state.flags.l2_booksFound += 1;
+        addItem({ id: meta.id, name: meta.name, icon: meta.icon, desc: meta.note });
+        markSolved(hs.id);
+        openModal({
+          kicker: `HIDDEN BOOK ${state.flags.l2_booksFound} / 3`,
+          title: meta.name,
+          bodyNode: `<p>You pull a glowing hidden book from its alcove!</p><div class="clue-paper">${meta.note}</div>${state.flags.l2_booksFound >= 3 ? '<p><strong>All 3 books found!</strong> Inspect the open <em>Cipher Tome</em> on the table to unscramble the word.</p>' : ''}`,
+          footerButtons: [{ label: 'Keep Reading', cls: 'btn btn-primary', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l2_word_tome': {
+        if (state.flags.l2_wordSolved) {
+          openModal({
+            kicker: 'CIPHER SOLVED',
+            title: 'Cipher Tome',
+            bodyNode: `<div class="clue-paper">Word: <strong>LANTERN</strong><br/>Secret Bookshelf Password: <strong>SHADE</strong></div>`,
+            footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+          });
+          return;
+        }
+        if (state.flags.l2_booksFound < 3) {
+          showToast('info', `Find all 3 hidden books first (${state.flags.l2_booksFound}/3 found).`);
+          return;
+        }
+        const api = makePuzzleApi({
+          solveWord: () => {
+            state.flags.l2_wordSolved = true;
+            addClue('c_password', 'Level 2 • Library', 'Secret Password', 'LANTERN unlocked the hidden ledger revealing password: SHADE.');
+            markSolved('l2_word_tome');
+            AudioFX.playSuccess();
+            addScore(150);
+            openModal({
+              kicker: 'SECRET REVEALED',
+              title: 'Cipher Tome Unlocked!',
+              bodyNode: `<p>The brass clasps spring open! Glowing ink reveals the secret password for the rotating bookshelf:</p><div class="clue-paper"><strong>SHADE</strong><br/><em>(Also saved to your Clue Journal for the Final Escape!)</em></div>`,
+              footerButtons: [{ label: 'Use at Bookshelf', cls: 'btn btn-primary', onClick: closeAllModals }]
+            });
+          }
+        });
+        openModal({
+          kicker: 'WORD ARRANGEMENT PUZZLE',
+          title: 'The Cipher Tome',
+          bodyNode: Puzzles.renderWordPuzzle(api),
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l2_secret_door': {
+        const api = makePuzzleApi();
+        const wrap = document.createElement('div');
+        wrap.innerHTML = `<p>The rotating bookcase bears a brass letter slot. Enter the <strong>secret password</strong> revealed by the Cipher Tome:</p>`;
+        const row = document.createElement('div');
+        row.className = 'puzzle-row';
+        const inp = document.createElement('input');
+        inp.className = 'puzzle-input';
+        inp.placeholder = 'Enter password...';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-primary';
+        btn.textContent = 'Unlock Passage';
+        btn.addEventListener('click', () => {
+          if (inp.value.trim().toUpperCase() === 'SHADE') {
+            markSolved('l2_secret_door');
+            closeAllModals();
+            completeLevel(2);
+          } else {
+            api.registerMistake();
+            api.feedback('error', state.flags.l2_wordSolved
+              ? 'Not quite! Check your Clue Journal (J) for the exact 5-letter password.'
+              : 'Collect the 3 hidden books and solve the Cipher Tome word puzzle to discover the password.');
+          }
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') btn.click(); });
+        row.append(inp, btn);
+        wrap.appendChild(row);
+        openModal({
+          kicker: 'PASSWORD LOCK',
+          title: 'Rotating Bookshelf',
+          bodyNode: wrap,
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+
+      // ===== LEVEL 3: THE DARK LABORATORY =====
+      case 'l3_chalkboard': {
+        if (state.flags.l3_seqSolved) {
+          showToast('info', 'Voltage Sequence already stabilized (Answer: 42).');
+          return;
+        }
+        const api = makePuzzleApi();
+        const wrap = document.createElement('div');
+        wrap.innerHTML = `
+          <p>The generator terminal awaits the missing number to restore power to the laboratory door:</p>
+          <div class="seq-pills">
+            <span class="seq-pill">2</span><span class="seq-pill">6</span><span class="seq-pill">12</span>
+            <span class="seq-pill">20</span><span class="seq-pill">30</span><span class="seq-pill missing">?</span>
+          </div>
+          <p style="font-size:13px;">Notice the gap between each pair: <strong>+4, +6, +8, +10...</strong></p>
+        `;
+        const row = document.createElement('div');
+        row.className = 'puzzle-row';
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.className = 'puzzle-input';
+        inp.placeholder = 'Next number...';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-primary';
+        btn.textContent = 'Energize Terminal';
+        btn.addEventListener('click', () => {
+          if (inp.value.trim() === '42') {
+            state.flags.l3_seqSolved = true;
+            addClue('c_seq', 'Level 3 • Laboratory', 'Voltage Sequence', 'Missing sequence value: 42 (2, 6, 12, 20, 30, 42).');
+            markSolved('l3_chalkboard');
+            addScore(130);
+            AudioFX.playSuccess();
+            setModalFeedback('success', 'Arcs of teal electricity surge! Terminal energized (42 saved to Clue Journal).');
+            setTimeout(closeAllModals, 1200);
+          } else {
+            api.registerMistake();
+            api.feedback('error', 'The dial sparks! Add +12 to 30 and try again.');
+          }
+        });
+        row.append(inp, btn);
+        wrap.appendChild(row);
+        openModal({
+          kicker: 'NUMBER SEQUENCE PUZZLE',
+          title: 'Voltage Chalkboard Terminal',
+          bodyNode: wrap,
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l3_equations': {
+        AudioFX.playInspect();
+        markSolved('l3_equations');
+        addClue('c_math', 'Level 3 • Laboratory', 'Reagent Safe Code', 'Crimson=4, Amber=7, Azure=9 → Combination 479.');
+        openModal({
+          kicker: 'MATHEMATICAL CLUE',
+          title: 'Reagent Formula Board',
+          bodyNode: `
+            <p>Solve the flask equations in order <strong>Crimson → Amber → Azure</strong> for the 3-digit Brass Safe:</p>
+            <div class="equation-board">
+              <div>2 × Crimson = 8</div>
+              <div>Crimson + Amber = 11</div>
+              <div>Amber + 2 × Azure = 25</div>
+            </div>
+          `,
+          footerButtons: [{ label: 'Got It', cls: 'btn btn-primary', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l3_flasks': {
+        AudioFX.playInspect();
+        markSolved('l3_flasks');
+        openModal({
+          kicker: 'OBSERVATION',
+          title: 'Bubbling Reagent Flasks',
+          bodyNode: `<p>Three glass flasks glow faintly from left to right: <strong>Crimson</strong>, <strong>Amber</strong>, and <strong>Azure</strong>. The same order unlocks the brass safe on the right.</p>`,
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l3_safe': {
+        if (state.flags.l3_safeSolved) {
+          showToast('info', 'The Lab Safe is already unlocked (Code: 479).');
+          return;
+        }
+        const api = makePuzzleApi();
+        const wrap = document.createElement('div');
+        wrap.innerHTML = `<p>Enter the <strong>3-digit code</strong> from the Reagent Formula Board (<strong>Crimson, Amber, Azure</strong>):</p>`;
+        wrap.appendChild(Puzzles.createDialLock([0, 0, 0], code => {
+          if (code === '479') {
+            state.flags.l3_safeSolved = true;
+            addItem({ id: 'lab_keycard', name: 'Brass Valve Key', icon: '🔧', desc: 'Unlocks the riveted steel laboratory door.' });
+            markSolved('l3_safe');
+            addScore(140);
+            AudioFX.playSuccess();
+            setModalFeedback('success', 'Safe opened! Claimed the Brass Valve Key. Equip it to unlock the steel door!');
+            setTimeout(closeAllModals, 1300);
+          } else {
+            api.registerMistake();
+            api.feedback('error', `Code ${code} jammed. Check: 2C=8, C+A=11, A+2Z=25.`);
+          }
+        }));
+        openModal({
+          kicker: 'MATH COMBINATION SAFE',
+          title: '3-Digit Lab Safe',
+          bodyNode: wrap,
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l3_door': {
+        if (!state.flags.l3_seqSolved) {
+          AudioFX.playError();
+          showToast('error', 'The magnetic bolt is dead! Solve the Sequence Chalkboard first.');
+          return;
+        }
+        if (!hasItem('lab_keycard')) {
+          AudioFX.playError();
+          showToast('error', 'Unlock the 3-Digit Lab Safe to obtain the Brass Valve Key.');
+          return;
+        }
+        if (state.selectedItem !== 'lab_keycard') {
+          showToast('info', 'Equip the 🔧 Brass Valve Key from your Inventory, then click the door!');
+          return;
+        }
+        markItemUsed('lab_keycard');
+        markSolved('l3_door');
+        completeLevel(3);
+        break;
+      }
+
+      // ===== LEVEL 4: THE MYSTERY HALL =====
+      case 'l4_hidden_relic': {
+        addItem({ id: 'raven_feather', name: 'Raven Feather', icon: '🪶', desc: 'Hidden relic found beside the Mystery Hall sconce.' });
+        markSolved('l4_hidden_relic');
+        openModal({
+          kicker: 'HIDDEN OBJECT FOUND',
+          title: 'Sconce Alcove',
+          bodyNode: `<p>Tucked behind the tall brass candlestick lies a silver-tipped <strong>Raven Feather</strong> (+60 pts) and a tiny ribbon noting:</p><div class="clue-paper">"Three trials guard the Final Key: Portrait, Mirror, and Pattern Pedestal."</div>`,
+          footerButtons: [{ label: 'Collect', cls: 'btn btn-primary', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l4_portraits': {
+        if (state.flags.l4_portraitSolved) {
+          showToast('info', 'Moon Sigil already identified (☾ Crescent Moon).');
+          return;
+        }
+        const api = makePuzzleApi({
+          solvePortrait: () => {
+            state.flags.l4_portraitSolved = true;
+            addClue('c_sigil', 'Level 4 • Mystery Hall', 'True Manor Sigil', 'The Crescent Moon (☾) portrait revealed the true sigil of Blackwood Manor.');
+            markSolved('l4_portraits');
+            addScore(130);
+            AudioFX.playSuccess();
+            setModalFeedback('success', 'Correct! Behind the Crescent & Watch frame gleams the Moon Sigil (☾) — recorded in your Clue Journal!');
+            setTimeout(closeAllModals, 1400);
+          }
+        });
+        openModal({
+          kicker: 'PICTURE IDENTIFICATION PUZZLE',
+          title: 'Portrait Gallery',
+          bodyNode: Puzzles.renderPortraitPuzzle(api),
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l4_mirror': {
+        if (state.flags.l4_memorySolved) {
+          showToast('info', 'The Gilded Mirror memory seal is already awakened.');
+          return;
+        }
+        const api = makePuzzleApi({
+          solveMemory: () => {
+            state.flags.l4_memorySolved = true;
+            markSolved('l4_mirror');
+            addScore(160);
+            AudioFX.playSuccess();
+            setModalFeedback('success', 'All 6 pairs matched! The mirror glass shimmers—now solve the Pattern Lock at the Key Pedestal.');
+            setTimeout(closeAllModals, 1400);
+          }
+        });
+        openModal({
+          kicker: 'MEMORY MATCHING PUZZLE',
+          title: 'Gilded Mirror',
+          bodyNode: Puzzles.renderMemoryPuzzle(api),
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
