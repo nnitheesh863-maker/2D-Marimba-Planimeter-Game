@@ -883,3 +883,299 @@
           bodyNode: Puzzles.renderMemoryPuzzle(api),
           footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
         });
+        break;
+      }
+      case 'l4_pedestal': {
+        if (state.flags.l4_patternSolved) {
+          showToast('info', 'You already claimed the Final Master Key!');
+          return;
+        }
+        if (!state.flags.l4_memorySolved || !state.flags.l4_portraitSolved) {
+          showToast('info', 'Solve the Portrait Gallery and Gilded Mirror puzzles first to unlock the Pattern Lock!');
+          return;
+        }
+        const api = makePuzzleApi({
+          solvePattern: () => {
+            state.flags.l4_patternSolved = true;
+            addItem({ id: 'final_key', name: 'Final Master Key', icon: '🗝️', desc: 'The ornate key to Blackwood Manor’s Grand Exit Gate.' });
+            markSolved('l4_pedestal');
+            addScore(180);
+            AudioFX.playSuccess();
+            setModalFeedback('success', 'The glass dome rises! You claimed the Final Master Key! Equip it to open the Hallway Arch.');
+            setTimeout(closeAllModals, 1500);
+          }
+        });
+        openModal({
+          kicker: 'PATTERN RECOGNITION PUZZLE',
+          title: 'Key Pedestal Lock',
+          bodyNode: Puzzles.renderPatternPuzzle(api),
+          footerButtons: [{ label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }]
+        });
+        break;
+      }
+      case 'l4_door': {
+        if (!hasItem('final_key')) {
+          AudioFX.playError();
+          showToast('error', 'The arch is sealed! Claim the Final Master Key from the pedestal.');
+          return;
+        }
+        if (state.selectedItem !== 'final_key') {
+          showToast('info', 'Equip the 🗝️ Final Master Key in your Inventory, then click the Hallway Arch!');
+          return;
+        }
+        markSolved('l4_door');
+        completeLevel(4);
+        break;
+      }
+
+      // ===== LEVEL 5: THE FINAL ESCAPE =====
+      case 'l5_altar': {
+        openJournal();
+        break;
+      }
+      case 'l5_exit_gate': {
+        const api = makePuzzleApi({
+          updateFinalSeal: sealName => {
+            state.flags.finalSeals[sealName] = true;
+            AudioFX.playSuccess();
+            addScore(150);
+            persist();
+            const allOpen = Object.values(state.flags.finalSeals).every(Boolean);
+            if (allOpen) {
+              markSolved('l5_exit_gate');
+              closeAllModals();
+              completeLevel(5);
+            } else {
+              // Re-render modal to reflect newly opened seal
+              openFinalGateModal();
+            }
+          }
+        });
+        openModal({
+          kicker: 'THE FINAL ESCAPE',
+          title: 'Grand 3-Seal Exit Gate',
+          bodyNode: Puzzles.renderFinalGate(state, api),
+          footerButtons: [
+            { label: '📓 Open Clue Journal', cls: 'btn btn-ghost', onClick: () => { closeAllModals(); openJournal(); } },
+            { label: 'Close', cls: 'btn btn-ghost', onClick: closeAllModals }
+          ]
+        });
+        break;
+      }
+    }
+  }
+
+  function openFinalGateModal() {
+    handleHotspot({ id: 'l5_exit_gate' });
+  }
+
+  // ---------- CLUE JOURNAL ----------
+  function openJournal() {
+    AudioFX.playInspect();
+    const list = document.getElementById('journal-entries');
+    list.innerHTML = '';
+    if (state.clues.length === 0) {
+      list.innerHTML = `<div class="journal-empty">No clues recorded yet. Click glowing objects inside the manor to discover clues!</div>`;
+    } else {
+      state.clues.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'journal-card';
+        card.innerHTML = `<div class="j-room">${c.roomLabel}</div><h4>${c.title}</h4><p>${c.text}</p>`;
+        list.appendChild(card);
+      });
+    }
+    journalModal.classList.remove('hidden');
+  }
+
+  // ---------- HINTS ----------
+  function triggerHint() {
+    if (mode !== 'playing') return;
+    if (state.hintsLeft <= 0) {
+      showToast('error', 'No hints remaining! Review your Clue Journal (J).');
+      return;
+    }
+    const room = getRoom();
+    const tier = state.hintTier[room.id] || 0;
+    const text = room.hints[Math.min(tier, room.hints.length - 1)];
+    state.hintTier[room.id] = Math.min(tier + 1, room.hints.length - 1);
+    state.hintsUsed += 1;
+    state.hintsLeft -= 1;
+    addScore(-40);
+    AudioFX.playHint();
+    persist();
+    updateHUD();
+
+    openModal({
+      kicker: `MANOR WHISPER • HINT ${tier + 1}`,
+      title: `${room.title} Hint`,
+      bodyNode: `<div class="clue-paper">${text}</div><p style="font-size:12.5px;">Using a hint costs 40 points. Remaining hints: <strong>${state.hintsLeft}</strong></p>`,
+      footerButtons: [{ label: 'Back to Escape', cls: 'btn btn-primary', onClick: closeAllModals }]
+    });
+  }
+
+  // ---------- PAUSE / VICTORY / GAME OVER ----------
+  function togglePause() {
+    if (mode === 'playing') {
+      mode = 'paused';
+      stopTimerLoop();
+      pauseModal.classList.remove('hidden');
+    } else if (mode === 'paused') {
+      mode = 'playing';
+      pauseModal.classList.add('hidden');
+      startTimerLoop();
+    }
+  }
+
+  function calcRank() {
+    if (state.score >= 1650 && state.hintsUsed <= 1) return 'S • Master Sleuth';
+    if (state.score >= 1200) return 'A • Keen Investigator';
+    if (state.score >= 800) return 'B • Brave Escapee';
+    return 'C • Survivor';
+  }
+
+  function triggerVictory() {
+    mode = 'ended';
+    stopTimerLoop();
+    persist();
+    AudioFX.playVictory();
+
+    const statsEl = document.getElementById('victory-stats');
+    statsEl.innerHTML = `
+      <div class="stat-tile"><span>Final Score</span><strong>${state.score}</strong></div>
+      <div class="stat-tile"><span>Escape Rank</span><strong>${calcRank()}</strong></div>
+      <div class="stat-tile"><span>Time Left</span><strong>${formatTime(state.timeLeft)}</strong></div>
+      <div class="stat-tile"><span>Hints / Mistakes</span><strong>${state.hintsUsed} / ${state.mistakes}</strong></div>
+    `;
+    victoryModal.classList.remove('hidden');
+  }
+
+  function triggerGameOver() {
+    mode = 'ended';
+    stopTimerLoop();
+    persist();
+    AudioFX.playGameOver();
+
+    const statsEl = document.getElementById('gameover-stats');
+    statsEl.innerHTML = `
+      <div class="stat-tile"><span>Reached Level</span><strong>${state.currentLevel} / 5</strong></div>
+      <div class="stat-tile"><span>Score</span><strong>${state.score}</strong></div>
+      <div class="stat-tile"><span>Clues Found</span><strong>${state.clues.length}</strong></div>
+      <div class="stat-tile"><span>Mistakes</span><strong>${state.mistakes}</strong></div>
+    `;
+    gameoverModal.classList.remove('hidden');
+  }
+
+  function restartCurrentLevel() {
+    const level = state.currentLevel;
+    // Clear solved flags belonging strictly to the active room so it replays cleanly
+    const prefix = `l${level}_`;
+    state.solvedHotspots = state.solvedHotspots.filter(id => !id.startsWith(prefix));
+    if (level === 1) {
+      state.flags.l1_boxSolved = false;
+      state.inventory = state.inventory.filter(i => i.id !== 'brass_key' && i.id !== 'wax_token');
+    } else if (level === 2) {
+      state.flags.l2_booksFound = 0;
+      state.flags.l2_wordSolved = false;
+      state.inventory = state.inventory.filter(i => !i.id.startsWith('book_'));
+    } else if (level === 3) {
+      state.flags.l3_seqSolved = false;
+      state.flags.l3_safeSolved = false;
+      state.inventory = state.inventory.filter(i => i.id !== 'lab_keycard');
+    } else if (level === 4) {
+      state.flags.l4_memorySolved = false;
+      state.flags.l4_portraitSolved = false;
+      state.flags.l4_patternSolved = false;
+      state.inventory = state.inventory.filter(i => i.id !== 'final_key' && i.id !== 'raven_feather');
+    } else if (level === 5) {
+      state.flags.finalSeals = { clock: false, cipher: false, key: false };
+    }
+    state.selectedItem = null;
+    closeAllModals();
+    gameoverModal.classList.add('hidden');
+    mode = 'playing';
+    loadRoom(level, true);
+    startTimerLoop();
+    showToast('info', `Restarted Level ${level}.`);
+  }
+
+  // ---------- EVENT BINDINGS ----------
+  document.getElementById('start-game-btn').addEventListener('click', () => {
+    AudioFX.unlockAudio();
+    AudioFX.playClick();
+    enterGame(1);
+  });
+  document.getElementById('continue-game-btn').addEventListener('click', () => {
+    AudioFX.unlockAudio();
+    AudioFX.playClick();
+    enterGame(state.currentLevel);
+  });
+  document.getElementById('how-to-play-btn').addEventListener('click', () => {
+    AudioFX.unlockAudio();
+    helpModal.classList.remove('hidden');
+  });
+  document.getElementById('help-close-btn').addEventListener('click', () => helpModal.classList.add('hidden'));
+  document.getElementById('help-start-btn').addEventListener('click', () => {
+    helpModal.classList.add('hidden');
+    AudioFX.unlockAudio();
+    enterGame(state.currentLevel);
+  });
+  document.getElementById('menu-sound-btn').addEventListener('click', () => { AudioFX.toggle(); syncSoundButtons(); });
+  document.getElementById('hud-sound-btn').addEventListener('click', () => { AudioFX.toggle(); syncSoundButtons(); });
+  document.getElementById('menu-reset-btn').addEventListener('click', () => {
+    if (global.confirm('Reset all saved escape room progress and clues?')) resetAllProgress();
+  });
+
+  document.getElementById('hud-menu-btn').addEventListener('click', returnToMenu);
+  document.getElementById('hud-hint-btn').addEventListener('click', triggerHint);
+  document.getElementById('hud-journal-btn').addEventListener('click', openJournal);
+  document.getElementById('journal-close-btn').addEventListener('click', () => journalModal.classList.add('hidden'));
+  document.getElementById('modal-close-btn').addEventListener('click', closeAllModals);
+  document.getElementById('hud-pause-btn').addEventListener('click', togglePause);
+  document.getElementById('resume-btn').addEventListener('click', togglePause);
+  document.getElementById('pause-restart-btn').addEventListener('click', restartCurrentLevel);
+  document.getElementById('pause-menu-btn').addEventListener('click', returnToMenu);
+  document.getElementById('hud-restart-btn').addEventListener('click', restartCurrentLevel);
+
+  document.getElementById('victory-replay-btn').addEventListener('click', () => {
+    resetAllProgress();
+    enterGame(1);
+  });
+  document.getElementById('victory-menu-btn').addEventListener('click', returnToMenu);
+  document.getElementById('gameover-retry-btn').addEventListener('click', restartCurrentLevel);
+  document.getElementById('gameover-menu-btn').addEventListener('click', returnToMenu);
+
+  // Close modal when clicking backdrop
+  [interactionModal, journalModal, helpModal].forEach(backdrop => {
+    backdrop.addEventListener('click', e => {
+      if (e.target === backdrop) backdrop.classList.add('hidden');
+    });
+  });
+
+  // Keyboard shortcuts
+  global.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+      if (e.key === 'Escape') closeAllModals();
+      return;
+    }
+    if (e.key === 'm' || e.key === 'M') {
+      AudioFX.toggle();
+      syncSoundButtons();
+      return;
+    }
+    if (mode === 'menu') return;
+    if (e.key === 'Escape') {
+      if (!interactionModal.classList.contains('hidden')) closeAllModals();
+      else if (!journalModal.classList.contains('hidden')) journalModal.classList.add('hidden');
+      else if (!helpModal.classList.contains('hidden')) helpModal.classList.add('hidden');
+      else togglePause();
+    } else if ((e.key === 'h' || e.key === 'H') && mode === 'playing') {
+      triggerHint();
+    } else if ((e.key === 'j' || e.key === 'J') && mode === 'playing') {
+      openJournal();
+    }
+  });
+
+  // ---------- INIT ----------
+  initDustCanvas();
+  renderMenu();
+})(window);
